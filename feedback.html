@@ -1,1 +1,51 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Gremlin | Feedback & Logs</title><link rel="icon" href="favicon.svg"><style>body{background:#14181c;color:#eee;font:16px system-ui;margin:0}main{max-width:680px;margin:auto;padding:24px}a{color:#a8db89}label{display:block;margin:18px 0 6px}input,select,textarea,button{font:inherit;box-sizing:border-box;padding:12px;border:1px solid #50565c;border-radius:8px;background:#22282e;color:#eee;width:100%}input[type=checkbox]{width:auto}button{background:#a8db89;color:#182018;font-weight:bold;margin-top:18px;cursor:pointer}button:disabled{opacity:.5}header{display:flex;justify-content:space-between;align-items:center}header button{width:auto;margin:0}small{color:#b9c1c8}#status{white-space:pre-wrap}</style></head><body><main><header><a href="./">GREMLIN / PROJECT OIL LEAK</a><button id="lang" type="button">RU</button></header><h1 data-ru="Отчёт о тестировании">Feedback &amp; Logs</h1><p data-ru="Расскажите, что работает и что сломалось. Даже неудачный запуск полезен.">Tell us what worked and what broke. Even a failed startup is useful.</p><form id="feedback"><label for="id" data-ru="Application ID">Application ID</label><input id="id" required pattern="GR-[A-Fa-f0-9]{8}" placeholder="GR-XXXXXXXX"><label for="token" data-ru="Персональный токен тестировщика">Tester access token</label><input id="token" type="password" required autocomplete="off"><label for="version" data-ru="Версия Gremlin">Gremlin version</label><input id="version" required maxlength="100"><label for="result" data-ru="Результат теста">Test result</label><select id="result"><option value="working" data-ru="Работает">Working</option><option value="partial" data-ru="Частично работает">Partially working</option><option value="failed" data-ru="Не запускается">Failed to start</option><option value="crash" data-ru="Сбой / зависание">Crash / freeze</option></select><label for="notes" data-ru="Что проверили? Что произошло?">What did you test? What happened?</label><textarea id="notes" rows="6" required maxlength="5000"></textarea><label for="archive" data-ru="Диагностический архив (ZIP, до 10 МБ)">Diagnostic archive (ZIP, up to 10 MB)</label><input id="archive" type="file" accept=".zip,application/zip"><small data-ru="Удалите VIN и персональные данные перед отправкой.">Remove VIN and personal data before uploading.</small><label><input id="consent" type="checkbox" required> <span data-ru="Разрешаю использовать отчёт и логи для разработки.">I consent to use of this report and logs for development.</span></label><button id="submit" data-ru="Отправить отчёт">Submit report</button><p id="status" role="status"></p></form></main><script src="config.js?v=20261228-stripe"></script><script src="assets/feedback.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Gremlin | Feedback &amp; Logs</title>
+  <link rel="icon" href="favicon.svg">
+  <style>
+    :root{color-scheme:dark;--bg:#131719;--panel:#1c2224;--line:#384043;--text:#edf0eb;--muted:#9ca8a8;--green:#b9e58d}
+    *{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:15px/1.55 system-ui,sans-serif}main{width:min(100% - 32px,700px);margin:auto;padding:28px 0 56px}a{color:var(--green);text-decoration:none}header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{font-weight:800;letter-spacing:.06em;font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}.lang{border:1px solid var(--line);border-radius:6px;color:var(--text);background:var(--panel);padding:9px 14px;cursor:pointer;font:inherit}.eyebrow{letter-spacing:.13em;font-size:11px;color:var(--green);font-weight:700;margin:28px 0 8px}h1{font-size:clamp(30px,5vw,42px);margin:8px 0 10px;line-height:1.15;letter-spacing:-.035em}p{color:var(--muted)}form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}label,legend{font-size:13px;font-weight:650;color:var(--text)}label.field{display:block;margin:20px 0 6px}label:first-child{margin-top:0}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:#131719;color:var(--text);padding:12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green)}fieldset{border:0;padding:0;margin:24px 0 0}legend{margin-bottom:9px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}.check{display:flex;align-items:flex-start;gap:9px;font-weight:400;line-height:1.4}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;margin:2px 0 0;flex-shrink:0}.hint{font-size:12px;color:var(--muted);margin:7px 0 0}.upload{border:1px dashed var(--line);padding:14px;border-radius:8px;margin-top:7px}input[type=file]{font-size:13px!important;padding:8px!important}button.submit{background:var(--green);color:#172011;font-weight:800;border:0;border-radius:8px;cursor:pointer;font:inherit;font-weight:800;width:100%;padding:14px;margin-top:24px}button:disabled{opacity:.55;cursor:not-allowed}#status{white-space:pre-wrap;color:var(--text);margin:15px 0 0;overflow-wrap:anywhere}#status[data-kind=error]{color:#ffb4a5}#status[data-kind=success]{color:var(--green)}footer{font-size:12px;color:var(--muted);margin-top:20px;text-align:center}@media(max-width:520px){form{padding:18px}.grid,.checks{grid-template-columns:1fr;gap:14px}}
+  </style>
+</head>
+<body>
+<main>
+  <header><a class="brand" href="./">GREMLIN <small>PROJECT OIL LEAK</small></a><button class="lang" id="lang" type="button" aria-label="Change language">RU</button></header>
+  <p class="eyebrow" data-ru="БЕТА-ТЕСТИРОВАНИЕ">DEVELOPMENT BETA</p>
+  <h1 data-ru="Отчёт о тестировании">Feedback &amp; Logs</h1>
+  <p data-ru="Расскажите, что заработало и что сломалось. Даже неудачный запуск — полезный результат.">Tell us what worked and what broke. Even a failed startup is useful.</p>
+  <form id="feedback">
+    <div class="grid">
+      <div><label class="field" for="id">Application ID</label><input id="id" required pattern="GR-[A-Fa-f0-9]{8}" placeholder="GR-XXXXXXXX" autocapitalize="characters" spellcheck="false"></div>
+      <div><label class="field" for="token" data-ru="Токен тестировщика">Tester access token</label><input id="token" type="password" required autocomplete="off" spellcheck="false" pattern="[a-f0-9]{64}"></div>
+    </div>
+    <p class="hint" data-ru="Эти поля заполняются автоматически, если вы открыли персональную ссылку из приглашения.">These fields fill automatically when you open your personal invitation link.</p>
+    <label class="field" for="version" data-ru="Версия Gremlin">Gremlin version</label><input id="version" required maxlength="100" placeholder="e.g. 2.4-beta.1">
+    <label class="field" for="result" data-ru="Результат теста">Test result</label>
+    <select id="result" required><option value="" disabled selected data-ru="Выберите результат">Select result</option><option value="working" data-ru="Работает">Working</option><option value="partial" data-ru="Частично работает">Partially working</option><option value="failed" data-ru="Не запускается">Failed to start</option><option value="crash" data-ru="Сбой / зависание">Crash / freeze</option></select>
+    <fieldset><legend data-ru="Что удалось проверить?">What did you test?</legend><div class="checks">
+      <label class="check"><input name="area" type="checkbox" value="startup"><span data-ru="Запуск и установка">Startup / installation</span></label>
+      <label class="check"><input name="area" type="checkbox" value="detection"><span data-ru="Определение блоков">ECU detection</span></label>
+      <label class="check"><input name="area" type="checkbox" value="dashboard"><span data-ru="Приборная панель">Dashboard</span></label>
+      <label class="check"><input name="area" type="checkbox" value="diagnostics"><span data-ru="Диагностика">Diagnostics</span></label>
+      <label class="check"><input name="area" type="checkbox" value="recorder"><span>Flight Recorder</span></label>
+      <label class="check"><input name="area" type="checkbox" value="carplay"><span>CarPlay</span></label>
+      <label class="check"><input name="area" type="checkbox" value="other"><span data-ru="Другое">Other</span></label>
+    </div></fieldset>
+    <label class="field" for="notes" data-ru="Что произошло?">What happened?</label><textarea id="notes" rows="6" required maxlength="5000"></textarea>
+    <p class="hint" data-ru="Напишите, что делали, чего ожидали и что получили. Если был сбой — как его повторить. Не указывайте VIN или контактные данные.">Describe what you did, expected and observed. If it failed, tell us how to reproduce it. Do not include VIN or contact details.</p>
+    <label class="field" for="archive" data-ru="Архив Flight Recorder / логов">Flight Recorder / logs archive</label>
+    <div class="upload"><input id="archive" type="file" accept=".zip,application/zip" aria-describedby="archive-hint"><p class="hint" id="archive-hint" data-ru="ZIP до 10 МБ. Используйте архив Gremlin без VIN и данных авторизации/ключей. Не удаляйте неизвестные ответы блоков и не редактируйте сами логи. Если запись не получилась — отправьте текстовый отчёт.">ZIP, up to 10 MB. Use the Gremlin export without VIN or authorization/key data. Keep unknown ECU replies and do not edit the logs. If recording failed, send a text report.</p></div>
+    <label class="check" style="margin-top:22px"><input id="consent" type="checkbox" required><span data-ru="Разрешаю использовать отчёт и диагностические логи для разработки Gremlin.">I consent to use of this report and diagnostic logs for Gremlin development.</span></label>
+    <button class="submit" id="submit" type="submit" data-ru="Отправить отчёт" disabled>Submit report</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+  <footer>PROJECT OIL LEAK · EVGEN ENGINEERING</footer>
+</main>
+<script src="config.js?v=20261228-feedback"></script>
+<script src="assets/feedback.js?v=20261228-feedback"></script>
+</body>
+</html>
