@@ -1,0 +1,63 @@
+/* Downloads page only. Loaded after index.css, which gives the photo, the fields and the buttons. */
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+.dl a{color:#7db8ff}
+.dl a:focus-visible,.dl summary:focus-visible{outline:2px solid #68b4ff;outline-offset:3px;border-radius:4px}
+.dl [tabindex="-1"]:focus{outline:0}
+.dl .top{flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid #293345}
+.dl .site{display:flex;gap:2px;margin:0 0 0 -12px}
+.dl .site a{padding:8px 12px;border-radius:8px;color:#b9c6d9;font-size:1rem;font-weight:600;text-decoration:none}
+.dl .site a:hover{background:#1a2638}
+.dl .site [aria-current]{color:#fff;background:#171e2a}
+.dl .lang{margin-left:auto}
+.dl .lang button{min-width:42px;min-height:36px}
+.dl h2{margin-top:36px;text-wrap:balance}
+.dl h3{margin:0 0 8px;color:#f6f9ff}
+.dl .sub{margin:10px 0 24px;max-width:60ch}
+.dl .error:empty{display:none}
+#code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em;text-transform:uppercase}
+#code::placeholder{letter-spacing:0}
+.dl .bad input{border-color:#ec565f}
+.dl .primary,.dl .second{display:inline-flex;align-items:center;text-decoration:none;transition:background .16s,border-color .16s}
+.dl a.second{color:#f6f8ff}
+.dl #show{width:100%;margin-top:18px}
+.dl .state{margin-top:20px;padding:18px 20px;border:1px solid #303f54;border-radius:14px;background:#131c29}
+.dl .state p{margin:0;color:#cad5e5}
+.dl .state.warn{border-color:#8a6a2c;background:#221c12}
+.dl .state.warn h3{color:#ffd58a}
+.dl .aside-note{margin:22px 0 0;color:#b3bfd1}
+
+.dl .step{margin-top:20px;padding:20px;border:1px solid #2b374a;border-radius:14px;background:#131a26}
+.dl .step h3{margin:0 0 12px;font-size:1.2rem}
+.dl .files{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.dl .files li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.dl .files h4{margin:0;color:#f6f9ff;font-size:1rem;font-weight:650}
+.dl .files p{margin:2px 0 0;color:#b3bfd1}
+.dl .files .primary{flex:none;min-width:148px;min-height:48px}
+.dl .files button[aria-busy=true]{cursor:progress}
+.dl .files .result:empty{display:none}
+.dl .files .good{color:#b9e58d}
+.dl .files .bad{color:#ff999d}
+.dl .step .second{min-height:48px}
+/* Green is the colour of feedback on every page of the site. */
+.dl .report{border-color:#5d7f47;background:#17211a}
+.dl .report h3{margin-bottom:6px;color:#b9e58d}
+.dl .report p{margin:0 0 14px;color:#d5dfd4}
+.dl .report .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;background:#b9e58d;color:#172011;font-weight:700;text-decoration:none}
+.dl .report .go:hover{background:#cbf0a5}
+.dl #build>.link{min-height:44px;margin-top:14px;padding:0;color:#7db8ff}
+.dl footer{margin-top:44px;padding-top:20px;border-top:1px solid #293345}
+.nojs{padding:20px;color:#ffd58a}
+
+@media (width<=600px){
+  .dl .top{padding-bottom:12px}
+  .dl .lang{order:-1}
+  .dl .site{width:100%;margin:0}
+  .dl .site a{flex:1 1 auto;padding:10px 4px;font-size:.92rem;text-align:center}
+  .dl h2{margin-top:26px}
+  #code{font-size:16px;letter-spacing:-.02em}
+  .dl .step{padding:16px}
+  .dl .files li{grid-template-columns:1fr;gap:10px}
+  .dl .files .primary,.dl .step .second,.dl .report .go{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.dl .primary,.dl .second{transition:none}}

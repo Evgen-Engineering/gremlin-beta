@@ -1,1 +1,1 @@
-window.GREMLIN = { endpoint: "https://script.google.com/macros/s/AKfycbwCys5lPiKgNh34YJ_rl1dxK7E0kBboco-g2u8GrNBSJ83n85HkpBb-Sq0Vv3l3C6Hw/exec", support: [{ label: "Stripe - Fund Questionable Engineering Decisions", url: "https://donate.stripe.com/8x27sL06t5qg5l67fR9bO00" }] };
+window.GREMLIN = { endpoint: "https://script.google.com/macros/s/AKfycbwCys5lPiKgNh34YJ_rl1dxK7E0kBboco-g2u8GrNBSJ83n85HkpBb-Sq0Vv3l3C6Hw/exec", downloads: "", support: [{ label: "Stripe - Fund Questionable Engineering Decisions", url: "https://donate.stripe.com/8x27sL06t5qg5l67fR9bO00" }] };
