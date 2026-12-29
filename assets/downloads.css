@@ -1,16 +1,6 @@
-/* Downloads page only. Loaded after index.css, which gives the photo, the fields and the buttons. */
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
+/* Downloads and Feedback. Loaded after index.css (photo, fields, buttons) and site.css (header, navigation). */
 .dl a{color:#7db8ff}
-.dl a:focus-visible,.dl summary:focus-visible{outline:2px solid #68b4ff;outline-offset:3px;border-radius:4px}
 .dl [tabindex="-1"]:focus{outline:0}
-.dl .top{flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid #293345}
-.dl .site{display:flex;gap:2px;margin:0 0 0 -12px}
-.dl .site a{padding:8px 12px;border-radius:8px;color:#b9c6d9;font-size:1rem;font-weight:600;text-decoration:none}
-.dl .site a:hover{background:#1a2638}
-.dl .site [aria-current]{color:#fff;background:#171e2a}
-.dl .lang{margin-left:auto}
-.dl .lang button{min-width:42px;min-height:36px}
 .dl h2{margin-top:36px;text-wrap:balance}
 .dl h3{margin:0 0 8px;color:#f6f9ff}
 .dl .sub{margin:10px 0 24px;max-width:60ch}
@@ -50,10 +40,6 @@ html{-webkit-text-size-adjust:100%}
 .nojs{padding:20px;color:#ffd58a}
 
 @media (width<=600px){
-  .dl .top{padding-bottom:12px}
-  .dl .lang{order:-1}
-  .dl .site{width:100%;margin:0}
-  .dl .site a{flex:1 1 auto;padding:10px 4px;font-size:.92rem;text-align:center}
   .dl h2{margin-top:26px}
   #code{font-size:16px;letter-spacing:-.02em}
   .dl .step{padding:16px}

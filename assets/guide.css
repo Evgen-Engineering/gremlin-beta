@@ -1,16 +1,13 @@
 /* Guide page only. Loaded after index.css: that file lays out the application form with bare element rules (main, section, nav), undone here for .guide. */
-html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
-[hidden]{display:none!important}
+html{scroll-padding-top:20px}
 .guide{display:block;width:min(100% - 40px,1080px);min-height:0;margin:auto;padding:22px 0 48px}
 .guide a{color:#7db8ff}
-.guide a:focus-visible,.guide summary:focus-visible,.guide .scroll:focus-visible{outline:2px solid #68b4ff;outline-offset:3px;border-radius:4px}
-.guide .top{flex-wrap:wrap;gap:12px 24px;padding-bottom:18px;border-bottom:1px solid #293345}
+.guide .scroll:focus-visible{outline:2px solid #68b4ff;outline-offset:3px;border-radius:4px}
+.guide .top{gap:12px 24px}
 .guide .brand{display:flex;align-items:center;gap:9px;color:#f6f8ff;font-size:1.3rem;font-style:italic;font-weight:900;letter-spacing:-.03em;text-decoration:none}
-.guide .site{display:flex;gap:4px;margin:0 0 0 auto}
-.guide .site a{padding:8px 12px;border-radius:8px;color:#b9c6d9;font-weight:600;text-decoration:none}
-.guide .site a:hover{background:#1a2638}
-.guide .site [aria-current]{color:#fff;background:#171e2a}
-.guide .lang button{min-width:42px;min-height:36px}
+.guide .site{gap:4px;margin:0 0 0 auto}
+.guide .lang{margin-left:0}
+.guide .tagline.end{display:block}
 .guide h1{margin:40px 0 10px;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.04em}
 .guide .lead{max-width:640px;color:#c5d0e1;font-size:1.12rem}
 .guide .draft{margin:24px 0 34px;border-color:#8a6a2c;background:#221c12}
@@ -72,8 +69,8 @@ html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
 }
 @media (width<=600px){
   .guide{width:min(100% - 32px,1080px);padding-top:16px}
-  .guide .site{order:3;width:100%;margin:0}
-  .guide .site a{flex:1 1 auto;padding:10px 4px;font-size:.92rem;text-align:center}
+  .guide .site{order:3;margin:0}
+  .guide .lang{order:0}
   .guide .first{padding:16px}
   .guide .first .go{width:100%}
   .guide .site a span{justify-content:center}

@@ -1,0 +1,24 @@
+/* What all four pages share. Loaded after index.css and before the style sheet of the page. */
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+a:focus-visible,summary:focus-visible{outline:2px solid #68b4ff;outline-offset:3px;border-radius:4px}
+.top{flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid #293345}
+.site{display:flex;gap:2px;margin:0 0 0 -12px}
+.top .site a{padding:8px 12px;border-radius:8px;color:#b9c6d9;font-size:1rem;font-weight:600;text-decoration:none}
+.top .site a:hover{background:#1a2638}
+.top .site [aria-current]{color:#fff;background:#171e2a}
+.top .lang{margin-left:auto}
+.top .lang button{min-width:42px;min-height:36px}
+/* The line of the project: over the photo on a wide window, at the end of the page on a narrow one. */
+.tagline{color:#d6e1ee;font-size:1rem;font-weight:600;line-height:1.45;text-wrap:balance}
+.mast .tagline{margin-top:18px}
+.tagline.end{display:none;margin:0 0 8px;color:#b9c6d9;font-size:.92rem;text-align:center}
+footer .tagline.end{flex-basis:100%}
+footer:has(.tagline){flex-wrap:wrap}
+@media (width<=900px){.mast .tagline{display:none}.tagline.end{display:block}}
+@media (width<=600px){
+  .top{padding-bottom:12px}
+  .top .lang{order:-1}
+  .site{width:100%;margin:0}
+  .top .site a{flex:1 1 auto;padding:10px 4px;font-size:.92rem;text-align:center}
+}
