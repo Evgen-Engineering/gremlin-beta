@@ -104,7 +104,7 @@
 <h2>Install from the USB stick</h2>
 <p>The stick also installs CFW, a separate framework that lets programs run on the CIC. This changes the head unit’s software. The car’s other control units are not changed.</p>
 <ol class="steps">
-<li>Unzip the file. Copy the <b>contents</b> of the <code>stick</code> folder, not the folder itself, to an empty FAT32 stick.</li>
+<li>Unzip the file. Copy the <b>contents</b> of the <code>stick</code> folder, not the folder itself and not the whole ZIP, to an empty FAT32 stick. When you open the stick, you should see exactly this: <code>CFW</code>, <code>plugins</code>, <code>licenses</code>, <code>copie_scr.sh</code>, and <code>LEEME.TXT</code>.</li>
 <li>Park and turn the ignition on. Connect the charger if it’s going to take a while. Keep the recovery stick within reach.</li>
 <li>Wait until the CIC has booted and the menu responds. Then insert the stick.</li>
 <li>If CFW isn’t installed yet, the CIC installs it and restarts once. <b>Do not remove the stick or cut the power while this is happening.</b></li>
@@ -196,6 +196,7 @@
 <li>Check that the stick is FAT32 and that the contents of <code>stick</code> aren’t inside another folder. Then install again.</li>
 <li>If there is no CFW entry either, Remote HMI may be off. Let us know. The <a href="#scanner">PC scanner</a> can check it.</li>
 </ol></div></details>
+<details><summary>“No app USB detected”</summary><div class="in"><p>CFW can’t find the <code>plugins</code> folder. Either it isn’t at the top level of the stick, or the stick isn’t FAT32. Copy the files again as described in step 1 of <a href="#install">Install from the USB stick</a>.</p></div></details>
 <details><summary>The gauges are empty</summary><div class="in"><p>Check that the ignition is on and no other diagnostic tool is connected. A few empty values are normal. If the engine control unit doesn’t respond at all, send us the recording. We may ask you to check the car with the <a href="#scanner">PC scanner</a>.</p></div></details>
 <details><summary>The CIC keeps restarting</summary><div class="in"><ol>
 <li>Insert a recovery stick with <code>stick4-no-autostart</code> and leave it in.</li>
@@ -355,7 +356,7 @@
 <h2>Установка с флешки</h2>
 <p>Вместе с приборкой флешка ставит CFW — отдельную оболочку, которая позволяет запускать программы на CIC. Это меняет ПО магнитолы. Остальные блоки машины не меняются.</p>
 <ol class="steps">
-<li>Распакуй ZIP. Скопируй на пустую флешку FAT32 <b>содержимое</b> папки <code>stick</code>, а не саму папку.</li>
+<li>Распакуй ZIP. Скопируй на пустую флешку FAT32 <b>содержимое</b> папки <code>stick</code>, а не саму папку и не весь ZIP. Открой флешку: сразу должны быть видны <code>CFW</code>, <code>plugins</code>, <code>licenses</code>, <code>copie_scr.sh</code>, <code>LEEME.TXT</code>.</li>
 <li>Припаркуйся и включи зажигание. Если дело затянется, подключи зарядку. Держи флешку восстановления под рукой.</li>
 <li>Дождись, пока CIC загрузится и меню начнёт отвечать. Потом вставь флешку.</li>
 <li>Если CFW ещё нет, CIC установит его и один раз перезапустится. <b>В это время не вынимай флешку и не отключай питание.</b></li>
@@ -447,6 +448,7 @@
 <li>Проверь, что флешка в формате FAT32, а содержимое <code>stick</code> не лежит внутри другой папки. Затем установи снова.</li>
 <li>Если нет и пункта CFW, возможно, выключен Remote HMI. Напиши нам. Проверить это может <a href="#scanner-ru">сканер на ПК</a>.</li>
 </ol></div></details>
+<details><summary>«No app USB detected»</summary><div class="in"><p>CFW не находит папку <code>plugins</code>. Либо она лежит не в корне флешки, либо флешка не в формате FAT32. Скопируй файлы заново, как в шаге 1 раздела <a href="#install-ru">Установка с флешки</a>.</p></div></details>
 <details><summary>Приборы пустые</summary><div class="in"><p>Проверь, что зажигание включено и другая диагностика не подключена. Несколько пустых значений — это нормально. Если блок двигателя не отвечает совсем, пришли запись. Возможно, мы попросим проверить машину <a href="#scanner-ru">сканером на ПК</a>.</p></div></details>
 <details><summary>CIC постоянно перезапускается</summary><div class="in"><ol>
 <li>Вставь флешку восстановления с <code>stick4-no-autostart</code> и не вынимай её.</li>
