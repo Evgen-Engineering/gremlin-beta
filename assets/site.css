@@ -22,3 +22,6 @@ footer:has(.tagline){flex-wrap:wrap}
   .site{width:100%;margin:0}
   .top .site a{flex:1 1 auto;padding:10px 4px;font-size:.92rem;text-align:center}
 }
+
+/* The way to the downloads after the application. */
+.done a { color: #6ea8ff; }

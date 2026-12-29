@@ -14,10 +14,10 @@
     invalid: ['We couldn’t find that application ID. It looks like GR-1A2B3C4D. Lost yours? Message us and we’ll look it up.', 'Такой заявки не нашли. Номер выглядит так: GR-1A2B3C4D. Потерял свой? Напиши нам, подскажем.'],
   };
   const STATES = {
-    closed: ['Almost there!', 'Downloads aren’t open just yet. We’re putting the finishing touches on the first beta. We’ll let you know as soon as it’s ready.', 'Почти готово!', 'Загрузка пока закрыта: доводим до ума первую бету. Сообщим, как только она будет готова.'],
+    closed: ['Almost there!', 'Downloads aren’t open just yet. We’re putting the finishing touches on the first beta. Check back soon.', 'Почти готово!', 'Загрузка пока закрыта: доводим до ума первую бету. Загляни чуть позже.'],
     unreleased: ['Almost there!', 'We found your application and we’re still getting your build ready. Hang on to the ID, you’ll need it.', 'Почти готово!', 'Заявку нашли, но сборка ещё готовится. Сохрани номер, он понадобится.'],
-    pending: ['We’re still checking your car', 'We found your application, but we haven’t assigned a build to your car yet. We’ll be in touch. There’s nothing you need to do.', 'Мы ещё проверяем твою машину', 'Заявку нашли, но сборка для твоей машины пока не назначена. Мы с тобой свяжемся. Делать ничего не нужно.'],
-    unsupported: ['No build for this car yet', 'The beta doesn’t support this configuration yet. If that changes, we’ll be in touch.', 'Для этой машины сборки пока нет', 'Бета ещё не поддерживает такую конфигурацию. Если это изменится, мы с тобой свяжемся.'],
+    pending: ['We’re still checking your car', 'We found your application. If your car is a match, access usually opens within 15 minutes of applying. Been longer? Then we need to look at your car ourselves. Check back later.', 'Мы ещё проверяем твою машину', 'Заявку нашли. Если машина подходит, доступ обычно открывается в течение 15 минут после заявки. Прошло больше? Значит, машину нужно посмотреть вручную. Загляни позже.'],
+    unsupported: ['No build for this car yet', 'The beta doesn’t support this configuration yet. That may change, so check back later.', 'Для этой машины сборки пока нет', 'Бета ещё не поддерживает такую конфигурацию. Это может измениться, загляни позже.'],
     revoked: ['Access is closed', 'This application no longer has access to the downloads. If you think this is a mistake, message us.', 'Доступ закрыт', 'По этой заявке скачать файлы больше нельзя. Если это ошибка, напиши нам.'],
     expired: ['Your access has expired', 'Message us, and we’ll extend it.', 'Срок доступа истёк', 'Напиши нам, и мы его продлим.'],
     busy: ['Too many attempts', 'Wait ten minutes, then try again.', 'Слишком много попыток', 'Подожди десять минут и попробуй снова.'],
