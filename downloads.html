@@ -43,17 +43,17 @@
 
       <div id="gate">
         <h2 data-ru="Скачай свою сборку">Download your build</h2>
-        <p class="sub" data-ru="Введи код доступа из приглашения. VIN не нужен: мы не дилер.">Enter the access code from your invite. No VIN required. We’re not a dealership.</p>
+        <p class="sub" data-ru="Введи номер заявки, который получил при регистрации. VIN не нужен: мы не дилер.">Enter the application ID you got when you signed up. No VIN required. We’re not a dealership.</p>
         <form id="open" novalidate>
           <div class="field" id="code-field">
-            <label for="code" data-ru="Код доступа">Access code</label>
-            <div class="control"><input id="code" type="text" maxlength="80" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" aria-describedby="code-error"></div>
+            <label for="code" data-ru="Номер заявки">Application ID</label>
+            <div class="control"><input id="code" type="text" maxlength="80" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="GR-XXXXXXXX" aria-describedby="code-error"></div>
             <div class="error" id="code-error" role="alert"></div>
           </div>
           <button class="primary" id="show" type="submit"></button>
         </form>
         <div class="state" id="state" role="status" tabindex="-1" hidden><h3></h3><p></p></div>
-        <p class="aside-note"><span data-ru="Нет кода?">No code?</span> <a href="./" data-lang-link data-ru="Подать заявку">Apply for the beta</a></p>
+        <p class="aside-note"><span data-ru="Нет заявки?">Haven’t applied yet?</span> <a href="./" data-lang-link data-ru="Подать заявку">Apply for the beta</a></p>
       </div>
 
       <div id="build" hidden></div>
@@ -63,6 +63,6 @@
 </main>
 <noscript><p class="nojs">This page needs JavaScript. Для этой страницы нужен JavaScript.</p></noscript>
 <script src="./config.js?v=20261229-polish"></script>
-<script src="./assets/downloads.js?v=20261229-polish"></script>
+<script src="./assets/downloads.js?v=20261229-id"></script>
 </body>
 </html>

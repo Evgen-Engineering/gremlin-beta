@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // The code lives in one variable of this page and goes out only in the body of a request. Never in an address, a log or a store.
+  // The application ID lives in one variable of this page and goes out only in the body of a request. Never in an address, a log or a store.
   const $ = id => document.getElementById(id);
   const endpoint = (window.GREMLIN || {}).downloads || '';
   let ru = new URLSearchParams(location.search).get('lang') === 'ru';
@@ -9,22 +9,21 @@
   const t = (en, r) => (ru ? r : en);
 
   const ERRORS = {
-    empty: ['Enter your access code.', 'Введи код доступа.'],
-    id: ['That’s your application ID. The access code is longer: 25 characters, and it’s in your invite.', 'Это номер заявки. Код доступа длиннее: 25 знаков, он в приглашении.'],
-    token: ['That’s the token for the feedback form. The access code is shorter: 25 characters, and it’s in your invite.', 'Это токен для формы отчёта. Код доступа короче: 25 знаков, он в приглашении.'],
-    invalid: ['That code doesn’t match. Check it against your invite: it has 25 characters.', 'Код не подходит. Сверь его с приглашением: в нём 25 знаков.'],
+    empty: ['Enter your application ID.', 'Введи номер заявки.'],
+    token: ['That’s the token for the feedback form. Enter your application ID here: GR and 8 characters.', 'Это токен для формы отчёта. Здесь нужен номер заявки: GR и 8 знаков.'],
+    invalid: ['We couldn’t find that application ID. It looks like GR-1A2B3C4D. Lost yours? Message us and we’ll look it up.', 'Такой заявки не нашли. Номер выглядит так: GR-1A2B3C4D. Потерял свой? Напиши нам, подскажем.'],
   };
   const STATES = {
     closed: ['Almost there!', 'Downloads aren’t open just yet. We’re putting the finishing touches on the first beta. We’ll let you know as soon as it’s ready.', 'Почти готово!', 'Загрузка пока закрыта: доводим до ума первую бету. Сообщим, как только она будет готова.'],
-    unreleased: ['Almost there!', 'Your access code is valid. We’re still getting your build ready. Hang on to the code, you’ll need it.', 'Почти готово!', 'Код верный, но сборка ещё готовится. Сохрани код, он понадобится.'],
-    pending: ['We’re still checking your car', 'Your access code is valid, but we haven’t assigned a build to your car yet. We’ll be in touch. There’s nothing you need to do.', 'Мы ещё проверяем твою машину', 'Код верный, но сборка для твоей машины пока не назначена. Мы с тобой свяжемся. Делать ничего не нужно.'],
+    unreleased: ['Almost there!', 'We found your application and we’re still getting your build ready. Hang on to the ID, you’ll need it.', 'Почти готово!', 'Заявку нашли, но сборка ещё готовится. Сохрани номер, он понадобится.'],
+    pending: ['We’re still checking your car', 'We found your application, but we haven’t assigned a build to your car yet. We’ll be in touch. There’s nothing you need to do.', 'Мы ещё проверяем твою машину', 'Заявку нашли, но сборка для твоей машины пока не назначена. Мы с тобой свяжемся. Делать ничего не нужно.'],
     unsupported: ['No build for this car yet', 'The beta doesn’t support this configuration yet. If that changes, we’ll be in touch.', 'Для этой машины сборки пока нет', 'Бета ещё не поддерживает такую конфигурацию. Если это изменится, мы с тобой свяжемся.'],
-    revoked: ['This code no longer works', 'It was withdrawn or replaced with a new one. Use the code from your latest invite. If you think this is a mistake, reply to it.', 'Этот код больше не действует', 'Он отозван или заменён новым. Возьми код из последнего приглашения. Если это ошибка, ответь на него.'],
-    expired: ['This code has expired', 'Reply to your invite, and we’ll send you a new one.', 'Срок действия кода истёк', 'Ответь на приглашение, и мы пришлём новый.'],
+    revoked: ['Access is closed', 'This application no longer has access to the downloads. If you think this is a mistake, message us.', 'Доступ закрыт', 'По этой заявке скачать файлы больше нельзя. Если это ошибка, напиши нам.'],
+    expired: ['Your access has expired', 'Message us, and we’ll extend it.', 'Срок доступа истёк', 'Напиши нам, и мы его продлим.'],
     busy: ['Too many attempts', 'Wait ten minutes, then try again.', 'Слишком много попыток', 'Подожди десять минут и попробуй снова.'],
-    unavailable: ['Downloads are temporarily unavailable', 'Something went wrong on our end. Please try again later. If that doesn’t help, reply to your invite.', 'Загрузка временно недоступна', 'Ошибка на нашей стороне. Попробуй позже. Если не поможет, ответь на приглашение.'],
-    offline: ['You’re offline', 'Connect to the internet and try again. Your code is still in the field.', 'Нет подключения к интернету', 'Подключись к интернету и попробуй снова. Код остался в поле.'],
-    network: ['We couldn’t reach the server', 'Check your connection and try again. Your code is still in the field.', 'Не удалось связаться с сервером', 'Проверь интернет и попробуй снова. Код остался в поле.'],
+    unavailable: ['Downloads are temporarily unavailable', 'Something went wrong on our end. Please try again later. If that doesn’t help, message us.', 'Загрузка временно недоступна', 'Ошибка на нашей стороне. Попробуй позже. Если не поможет, напиши нам.'],
+    offline: ['You’re offline', 'Connect to the internet and try again. Your ID is still in the field.', 'Нет подключения к интернету', 'Подключись к интернету и попробуй снова. Номер остался в поле.'],
+    network: ['We couldn’t reach the server', 'Check your connection and try again. Your ID is still in the field.', 'Не удалось связаться с сервером', 'Проверь интернет и попробуй снова. Номер остался в поле.'],
   };
   const KINDS = {
     dashboard: ['Dashboard', 'Приборка', 'For the USB stick you install from.', 'Для флешки, с которой идёт установка.'],
@@ -65,7 +64,7 @@
     const s = files[f.id] || {}, k = KINDS[f.kind], name = t(k[0], k[1]), st = STATES[s.now];
     const label = s.now === 'load' ? t('Downloading…', 'Загружаем…') : s.now === 'done' ? t('Download again', 'Скачать ещё раз') : t('Download', 'Скачать');
     const button = el('button', { type: 'button', class: 'primary', 'aria-label': label + ': ' + name, 'aria-busy': String(s.now === 'load'), 'data-file': f.id, on: () => fetchFile(f) }, label);
-    const line = s.now === 'done' ? t('Done', 'Готово') : s.now === 'sum' ? t('The download didn’t pass our integrity check. Please try again.', 'Файл не прошёл проверку целостности. Скачай его ещё раз.') : st ? t(st[0], st[2]).replace(/(\w|[а-яё])$/i, '$1.') + ' ' + t(st[1], st[3]).replace(/ Your code is still.*| Код остался.*/, '') : '';
+    const line = s.now === 'done' ? t('Done', 'Готово') : s.now === 'sum' ? t('The download didn’t pass our integrity check. Please try again.', 'Файл не прошёл проверку целостности. Скачай его ещё раз.') : st ? t(st[0], st[2]).replace(/(\w|[а-яё])$/i, '$1.') + ' ' + t(st[1], st[3]).replace(/ Your ID is still.*| Номер остался.*/, '') : '';
     return el('li', {}, el('div', {}, el('h4', {}, name), el('p', { class: 'why' }, t(k[2], k[3])), el('p', { class: 'result' + (s.now === 'done' ? ' good' : line ? ' bad' : ''), role: 'status' }, line)), button);
   }
 
@@ -84,7 +83,7 @@
           : scanner ? t('Send it right after the check, even if something failed. It’s an essential part of the beta.', 'Сразу после проверки. Это обязательный этап беты, даже если что-то не получилось.')
             : t('Send it right after the first recording, once you’ve parked, even if something failed. It’s an essential part of the beta.', 'Сразу после первой записи, когда припаркуешься. Это обязательный этап беты, даже если что-то не получилось.')),
         el('a', { class: 'go', href: './feedback.html' + (ru ? '?lang=ru' : ''), on: handOver }, t('Open the feedback form', 'Открыть форму отчёта'))),
-      el('button', { type: 'button', class: 'link', on: lock }, t('Use another code', 'Ввести другой код')));
+      el('button', { type: 'button', class: 'link', on: lock }, t('Use another application ID', 'Ввести другой номер')));
     if (held) box.querySelector(`[data-file="${CSS.escape(held)}"]`)?.focus();
   }
   // For the form in this tab, only when it is opened from here. The form takes it out of the store at once.
@@ -104,7 +103,7 @@
     e.preventDefault();
     if (busy || !endpoint) return;
     const raw = $('code').value.trim(), plain = raw.replace(/[\s\-–—]/g, '');
-    stateKey = ''; errorKey = !plain ? 'empty' : /^GR[0-9A-F]{8}$/i.test(plain) ? 'id' : /^[0-9a-f]{64}$/i.test(plain) ? 'token' : /^[0-9A-Z]{25}$/i.test(plain) ? '' : 'invalid';
+    stateKey = ''; errorKey = !plain ? 'empty' : /^[0-9a-f]{64}$/i.test(plain) ? 'token' : /^(GR)?[0-9A-FOIL]{8}$/i.test(plain) ? '' : 'invalid';
     if (errorKey) { gate(); $('code').focus(); return; }
     busy = true; gate();
     try {

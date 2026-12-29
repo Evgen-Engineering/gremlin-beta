@@ -107,7 +107,7 @@
       status('Got it! Thanks for helping us make Gremlin better.\nReport ID: '+result.id,'Принято! Спасибо, что помогаешь улучшать Gremlin.\nНомер отчёта: '+result.id,'success');
       $('token').value='';$('archive').value='';draw();
     } catch(error) {
-      const reasons={zip:TEXT.archive,token:['We couldn’t verify your application ID or token. Enter your access code on the Downloads page and open Feedback from there.','Номер заявки или токен не подошёл. Введи код доступа на странице загрузки и открой отчёт оттуда.'],read:['We couldn’t read the file. Please select it again.','Не удалось прочитать файл. Выбери его снова.']};
+      const reasons={zip:TEXT.archive,token:['We couldn’t verify your application ID or token. Enter your application ID on the Downloads page and open Feedback from there.','Номер заявки или токен не подошёл. Введи номер заявки на странице загрузки и открой отчёт оттуда.'],read:['We couldn’t read the file. Please select it again.','Не удалось прочитать файл. Выбери его снова.']};
       const [en,ru]=reasons[error.message]||['We couldn’t confirm your report. Please send it again. It won’t be saved twice.','Не удалось подтвердить отправку. Отправь тот же отчёт ещё раз. Дважды он не сохранится.'];
       if(error.message==='token') $('who').hidden=false;
       status(en,ru,'error');
