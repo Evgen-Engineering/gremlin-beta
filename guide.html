@@ -10,7 +10,7 @@
   <link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./assets/index.css?v=20261229-polish">
   <link rel="stylesheet" href="./assets/site.css?v=20261230-four">
-  <link rel="stylesheet" href="./assets/guide.css?v=20261230-four">
+  <link rel="stylesheet" href="./assets/guide.css?v=20261230-p38">
 </head>
 <body>
 <main class="guide">
@@ -62,7 +62,7 @@
 <div class="sec" id="path">
 <h2>How it works</h2>
 <ol class="steps">
-<li><a href="./downloads.html">Download your build</a> with your application ID and copy it to a USB stick.</li>
+<li><a href="./downloads.html">Download your build</a> with your application ID and unzip it onto a USB stick.</li>
 <li>Park and <a href="#install">install it from the stick</a>.</li>
 <li>At the <a href="#first">first start</a>, agree to the recording. The dashboard figures out what’s in your car on its own.</li>
 <li><a href="#drive">Drive as usual</a> for a few minutes. The recording stops on its own.</li>
@@ -85,9 +85,9 @@
 </tbody>
 </table></div>
 <p><b>Not sure what you have?</b> You don’t need to find out first. Insert the stick: the program checks the car and shows the result under “This car.”</p>
-<details><summary>What is Remote HMI?</summary><div class="in"><p>It’s a head unit function that lets extra programs use the screen. If it’s off, added programs don’t show up in the menu, and our stick doesn’t turn it on. If your menu already has an added CarPlay entry, that’s a good sign.</p><p>If there’s no CFW entry in Settings after you’ve used the stick, let us know. We don’t provide coding instructions.</p></div></details>
-<details><summary>Which engines?</summary><div class="in"><p><b>Gasoline engines:</b> N43, N45, N46, N52, N53, N54, N55, N62, N63, S63, and S65.</p><p><b>Diesel engines:</b> E90 335d, E70 35d, and other cars whose engine control unit the program recognizes.</p><p>The program asks the engine and transmission control units to identify themselves and goes by what they report. If it doesn’t know a unit, that unit shows no values. The others still do.</p><p>Engine swaps are evaluated on a case-by-case basis.</p></div></details>
-<details><summary>Built before March 2007 with a retrofitted CIC?</summary><div class="in"><p>We don’t know yet whether the CIC can reach the engine control unit in these cars. Start with the <a href="#scanner">PC scanner</a>.</p></div></details>
+<details><summary>What is Remote HMI?</summary><div class="in"><p>It’s a head unit function that lets extra programs use the screen. If it’s off, added programs don’t show up in the menu, and our stick doesn’t turn it on. If your menu already has an added CarPlay entry, that’s a good sign.</p><p>If there’s no CFW entry in Settings after you’ve used the stick, let us know. Turning Remote HMI on is a job for a shop or coder with BMW’s own coding software. We don’t provide instructions.</p></div></details>
+<details><summary>Which engines?</summary><div class="in"><p><b>Gasoline engines:</b> N43, N45, N46, N52, N53, N54, N55, N62, N63, S63, and S65.</p><p><b>Diesel engines:</b> M47, N47, M57, and N57, if the program knows the engine control module. It knows 16 of them.</p><p>The program asks the engine and transmission control modules to identify themselves and goes by what they report. If it doesn’t know a module, that module shows no values. The others still do.</p><p>Engine swaps are evaluated on a case-by-case basis.</p></div></details>
+<details><summary>Built before March 2007 with a retrofitted CIC?</summary><div class="in"><p>We don’t know yet whether the CIC can reach the engine control module in these cars. Start with the <a href="#scanner">PC scanner</a>.</p></div></details>
 <p class="note">Even if your car is a match, we can’t guarantee that everything will work in it.</p>
 </div>
 
@@ -99,32 +99,33 @@
 <li>A working USB port connected to the head unit.</li>
 <li><b>Two USB sticks, FAT32.</b> One for the installation and the recording. The other for recovery: unzip <code>Gremlin-Recovery.zip</code> and copy the contents of the <code>stick5-uninstall-cfw</code> folder to it ahead of time. When you open that stick, you should see <code>CFW</code>, <code>licenses</code>, and <code>copie_scr.sh</code>. <b>Do not install without it.</b></li>
 <li><b>Label the two sticks.</b> Never copy recovery files and installation files to the same stick: some of the file names are identical.</li>
+<li><b>Free space on the head unit:</b> about 5.2 MB to install and 60 MB to record. You don’t have to check it yourself, the stick does that before it changes anything.</li>
 <li>A battery charger, if it’s going to take a while. Never argue with a BMW about battery voltage.</li>
 </ul>
 </div>
 
 <div class="sec" id="install">
 <h2>Install from the USB stick</h2>
-<p>The stick also installs CFW, a separate framework that lets programs run on the CIC. This changes the head unit’s software. The car’s other control units are not changed.</p>
+<p>The stick also installs CFW, a separate framework that lets programs run on the CIC. This changes the head unit’s software. The car’s other control modules are not changed.</p>
 <h3>1. Prepare the stick on a computer</h3>
 <ol class="steps">
 <li>Take an empty FAT32 stick. If you need to format it, save your files first: <b>formatting erases everything on the stick.</b></li>
-<li>Unzip <code>Gremlin-Dashboard-….zip</code> on the computer. <b>Windows:</b> right-click the file and choose Extract All. <b>Mac:</b> double-click it. Safari may have unzipped it already.</li>
-<li>Keep opening folders until you see one called <code>stick</code>. Open it.</li>
-<li>Copy everything <b>inside</b> <code>stick</code> to the USB stick. Not the folder itself, and not the ZIP. Don’t rename anything.</li>
-<li>Open the USB stick and compare. You should see exactly these five items right away. Then eject the stick properly.</li>
+<li>Unzip <code>Gremlin-Dashboard-….zip</code> straight onto the USB stick. <b>Windows:</b> right-click the file, choose Extract All, and pick the stick itself, for example <code>E:\</code>. Delete the folder name Windows adds at the end of the path. <b>Mac:</b> double-click the file, open the new folder, and drag everything <b>inside</b> it onto the stick. Safari may have unzipped it already.</li>
+<li>Don’t rename anything, and don’t copy the ZIP itself.</li>
+<li>Open the USB stick and compare. You should see exactly these six items right away. Then eject the stick properly.</li>
 </ol>
 <div class="trees">
 <figure class="tree ok"><figcaption>Right</figcaption><pre><code>USB
 ├─ CFW/
+├─ GREMLIN/
 ├─ plugins/
 ├─ licenses/
 ├─ copie_scr.sh
 └─ LEEME.TXT</code></pre></figure>
 <figure class="tree bad"><figcaption>Wrong: a folder in between</figcaption><pre><code>USB
-└─ stick/
+└─ Gremlin-…/
    ├─ CFW/
-   ├─ plugins/
+   ├─ GREMLIN/
    └─ …</code></pre></figure>
 <figure class="tree bad"><figcaption>Wrong: still zipped</figcaption><pre><code>USB
 └─ Gremlin-….zip</code></pre></figure>
@@ -138,21 +139,23 @@
 <li>Open <b>Settings → CFW → Install and manage apps → + Gremlin Dashboard Beta</b> and wait until it finishes.</li>
 <li>Leave the stick in. That’s where the recording will be saved.</li>
 </ol>
-<p>Already have an earlier Gremlin Dashboard Beta? The stick updates it, keeps your settings, and restarts the CIC once.</p>
+<p>Already have an earlier Gremlin Dashboard Beta? Then you can skip step 4. The stick updates it, keeps your settings, and restarts the CIC once. Don’t remove the stick until that’s done.</p>
+<details><summary>“NOT ENOUGH SPACE”</summary><div class="in"><p>The head unit is too full, and <b>nothing has been changed</b>. Remove the stick and open <code>GREMLIN_SPACE.TXT</code> on a computer. It says how much is missing and how much each installed program takes up.</p><p>You can remove a program you no longer need: <b>Settings → CFW → Install and manage apps</b>, pick it, choose <b>Remove</b>, restart the CIC, and insert the stick again. Our stick never removes other people’s programs. Do not delete any folders on the CIC by hand.</p><p>Not sure what to remove? Send us <code>GREMLIN_SPACE.TXT</code> in a ZIP before you delete anything.</p></div></details>
 </div>
 
 <div class="sec" id="first">
 <h2>First start</h2>
 <p>Stay parked outdoors with the parking brake set. Do not connect any other diagnostic tool.</p>
 <ol class="steps">
-<li>Open <b>Vehicle information → Gremlin Dashboard Beta → Open</b>.</li>
-<li>Choose <b>Record the first drive</b>. The program doesn’t request anything from the car until you answer.</li>
-<li>Start the engine. The program identifies the car and shows the gauges.</li>
-<li><b>Stay parked until the stored faults have been read.</b> The program reads them only while the car is standing still. Press BACK until you reach the start page, then open <b>This car → Record a drive</b>. While it’s working, the first line says “control units … of ….” It’s finished when the line changes to “driven 0 of 150 s.” In our own car, this took about two minutes.</li>
+<li>Start the engine. Then open <b>Vehicle information → Gremlin Dashboard Beta → Open</b>.</li>
+<li>Choose your language with the <b>Language</b> button, then <b>Record the first drive</b>. The program doesn’t request anything from the car until you answer.</li>
+<li><b>Stay parked while “Initial scan” is on the screen.</b> The program identifies the car and reads the stored faults. This takes four minutes at most. Don’t press anything.</li>
+<li>The dashboard then opens on its own. Check that the gauges show values.</li>
 <li>With your foot on the brake, shift into reverse. The camera or parking display must replace Gremlin immediately. <b>If it does not, stop the test and do not drive with Gremlin on the screen.</b></li>
 <li>Press MENU, then MEDIA. Check that the factory BMW screens work. If you have CarPlay, check that too.</li>
 </ol>
-<details><summary>The fault scan doesn’t finish</summary><div class="in"><p>Not every control unit answers, and that alone isn’t a problem. If the line hasn’t changed after five minutes, you can carry on with the next steps. The recording is still useful, just without all the faults. You can read them later: see “Complete, but not all faults were read” under <a href="#drive">The recorded drive</a>.</p><p>If it says “speed not known,” the program can’t tell whether the car is standing still. Then it reads no faults, and the recording doesn’t stop after 150 seconds of driving but after 20 minutes at the latest.</p></div></details>
+<figure class="shot"><img src="./scan-en.webp" width="1280" height="480" loading="lazy" alt="Gremlin page Initial scan: engine control module, modules that answered, fault memories read"><figcaption>Initial scan. Picture from our simulator, not from a car.</figcaption></figure>
+<details><summary>You pressed a button or drove off too early</summary><div class="in"><p>Nothing is lost. The scan goes on in the background. If some faults are still missing at the end, you can read them later: see “Not all faults were read” under <a href="#drive">The recorded drive</a>.</p><p>Not every control module answers, and that alone isn’t a problem. A silent one is asked twice at most.</p></div></details>
 <p class="note">Gremlin opens only when you open it. It doesn’t start by itself, neither after a restart nor when you drive off.</p>
 <p class="note">If a factory feature doesn’t work properly, stop and go to <a href="#trouble">If something goes wrong</a>.</p>
 </div>
@@ -162,14 +165,14 @@
 <div class="risk"><h3>Do not watch Gremlin while driving</h3><p>It records in the background, whatever is on the screen. Press MENU before you start driving, and do not touch the program.</p></div>
 <ol class="steps">
 <li>Press MENU and drive as usual.</li>
-<li>After 150 seconds of driving, the recording stops on its own. Time spent standing still doesn’t count. If some faults haven’t been read by then, it needs up to 30 more seconds of driving and then finishes without them.</li>
+<li>After 150 seconds of driving, the recording stops on its own. Time spent standing still doesn’t count. If some faults are still being read, it can take up to 5 minutes of driving.</li>
 <li>Park, but leave the ignition on. The file <code>gremlin-flight-….zip</code> is saved to the stick automatically. Remove the stick when you see “Recording saved.”</li>
 <li><b>Stay parked and <a href="#report">send your first report</a>.</b></li>
 </ol>
-<details><summary>“Complete, but not all faults were read”</summary><div class="in"><p>The recording is fine, so send it. The stop before the drive was just too short. This happened in the first recordings from testers, too, and it <b>doesn’t mean that the car has no faults</b>.</p><p>To add them: park, leave the ignition on, choose <b>Faults → Read all control units</b>, wait until it finishes, then choose <b>Save the report</b>.</p></div></details>
-<details><summary>No file on the stick</summary><div class="in"><p>Insert the stick and choose <b>This car → Record a drive → Save to the USB stick</b>.</p><p>If it says “No unit told its chassis number,” the program couldn’t check the file for your VIN, so it doesn’t copy it automatically. Save it manually and look through it before you send it.</p></div></details>
+<details><summary>“Not all faults were read”</summary><div class="in"><p>Gremlin reports the drive and the faults separately. The recording is fine, so send it. Some fault memories just weren’t read, which <b>doesn’t mean that the car has no faults</b>.</p><p>To add them: park, leave the ignition on, choose <b>Faults → Read all control modules</b>, wait until it finishes, then choose <b>Save the report</b>.</p></div></details>
+<details><summary>No file on the stick</summary><div class="in"><p>Insert the stick and choose <b>This car → Record a drive → Save to the USB stick</b>.</p><p>If it says “No module reported a VIN,” the program couldn’t check the file for your VIN, so it doesn’t copy it automatically. Save it manually and look through it before you send it.</p></div></details>
 <details><summary>Record again</summary><div class="in"><p>Choose <b>This car → Record a drive</b>, even if you chose “Not now” at first. The head unit needs 60 MB of free space and keeps six recordings.</p><p>A recording never runs longer than 20 minutes. It also stops when the ignition has been off for about a minute.</p></div></details>
-<details><summary>What is in the file?</summary><div class="in"><p>Every request and every response: speed, temperatures, mileage, and stored faults. VINs reported by the control units are removed. Refusals and unknown responses stay in because we need them. Your location, your name, and key data are not in it.</p></div></details>
+<details><summary>What is in the file?</summary><div class="in"><p>Every request and every response: speed, temperatures, mileage, and stored faults. VINs reported by the control modules are removed. Refusals and unknown responses stay in because we need them. Your location, your name, and key data are not in it.</p></div></details>
 </div>
 
 <div class="sec" id="check">
@@ -177,6 +180,7 @@
 <p>Helpful but not required. Wait until the recording has stopped.</p>
 <ul>
 <li><b>Compatibility report:</b> <b>This car → Check this car</b>, then <b>Save the report</b> with the stick inserted. It shows what your car responds to. The VIN is not in it.</li>
+<li><b>Connection test, if values are missing:</b> <b>This car → Test the connection</b>, up to six minutes, then <b>Save the report</b>. It only reads.</li>
 <li><b>Ignition off:</b> after a few seconds the gauges must say “no data,” not zero and not the last number.</li>
 <li><b>Comparison with ISTA or INPA:</b> write down the Gremlin values and the time, close Gremlin, then read the same values with the other tool. Never run both at once. Watch the units: 13.8 V is 13800 mV, 1000 hPa is 100 kPa.</li>
 </ul>
@@ -186,17 +190,19 @@
 <h2>What the screen tells you</h2>
 <dl>
 <dt>no data</dt><dd>The car isn’t providing this value right now. It doesn’t mean zero.</dd>
-<dt>no answer</dt><dd>The control unit didn’t reply to the last request. The value often comes back on its own.</dd>
+<dt>no answer</dt><dd>The control module didn’t reply to the last request. The value often comes back on its own.</dd>
+<dt>OLD</dt><dd>A gray number is the last reading, with its age. If no new one arrives, it disappears.</dd>
 <dt>experimental</dt><dd>We can decode the value but have never verified it in a car. Do not rely on it.</dd>
-<dt>inferred, unconfirmed</dt><dd>We’re not certain what it means. Do not rely on the number.</dd>
+<dt>inferred</dt><dd>We’re not certain what it means. Do not rely on the number.</dd>
 <dt>scale unclear</dt><dd>The number could be read in two ways, so we don’t show it.</dd>
 </dl>
-<p><b>Faults.</b> With the car parked, choose <b>Faults → Read all control units</b>. “No answer” (no response from the unit), “not supported,” and “not read” don’t mean “no faults.” You can save the list but not clear it. Yes, even that one from 2014.</p>
+<p><b>Faults.</b> With the car parked, choose <b>Faults → Read all control modules</b>. “No answer” and “not read” don’t mean “no faults.” You can save the list but not clear it. Yes, even that one from 2014.</p>
 <p><b>Oil.</b> The level is in millimeters at the sensor. It’s not liters, and it’s not min/max. To find out whether there’s enough oil, use BMW’s own measurement. If Gremlin can read only an oil pressure switch in your car, it shows the state of the switch, not a pressure.</p>
-<p><b>Tires.</b> If the tire pressure shows about 6.4 bar (93 psi), the sensor isn’t sending anything. That’s a known bug in this build, not your real pressure.</p>
-<p><b>Diesel.</b> No engine values have been verified in a car yet. If the engine control unit refuses to respond, the other units still show their data. This doesn’t necessarily indicate a problem with your car.</p>
+<p><b>Tires.</b> “No sensor value” means the wheel sensor isn’t sending anything. It says nothing about the pressure. Use a gauge.</p>
+<p><b>Tachometer.</b> The end of its scale follows the engine: 6000 for diesels, 5500 for an M57 in an E70 or E71. Your cluster shows something else? Change it under <b>Settings → Engine speed scale</b>. Gremlin draws no redline, because BMW’s data doesn’t give one.</p>
+<p><b>Diesel.</b> No engine values have been verified in a car yet. If the engine control module refuses to respond, the other modules still show their data. This doesn’t necessarily indicate a problem with your car.</p>
 <p><b>Gasoline.</b> If the numbers look off, turn off <b>Settings → Read values together</b> and compare again.</p>
-<p class="note">Like BMW’s own tools, the program creates a temporary list in the engine control unit to read several values. It writes nothing to the fault memory or the coding. Do not use it together with another diagnostic tool.</p>
+<p class="note">Like BMW’s own tools, the program creates a temporary list in the engine control module to read several values. It writes nothing to the fault memory or the coding. Do not use it together with another diagnostic tool.</p>
 </div>
 
 <div class="sec" id="report">
@@ -204,7 +210,7 @@
 <div class="first"><h3>Your first report matters</h3><p>Send it right after the first recording, once you’ve parked: the ZIP from the stick and a quick note. Something didn’t work? Submit a report even if you don’t have a log file.</p></div>
 <ol class="steps">
 <li>Enter your application ID on the <a href="./downloads.html">Downloads page</a> and choose <b>Open the feedback form</b>. Your details are already filled in.</li>
-<li>Check the version: <code>Gremlin Dashboard 0.5.5</code>, or <code>Gremlin Scanner 1.3</code> if you used the scanner.</li>
+<li>Check the version: <code>Gremlin Dashboard 0.5.10</code>, or <code>Gremlin Scanner 1.3</code> if you used the scanner.</li>
 <li>Choose the result and select what you tested.</li>
 <li>Tell us what you did, what you expected, and what you got. “It just did that” is how BMWs work, not a bug report. Leave out your VIN and contact info.</li>
 <li>Attach one ZIP, up to 10 MB: the recording from the stick, <code>gremlin-flight-….zip</code>. It’s on the stick itself, not in a folder. Do not edit it. No recording? Send the report without a file.</li>
@@ -226,11 +232,16 @@
 </ol></div></details>
 <details><summary>The app is not in the menu</summary><div class="in"><ol>
 <li>Restart the CIC once.</li>
-<li>Check that the stick is FAT32 and that the contents of <code>stick</code> aren’t inside another folder. Then install again.</li>
+<li>Check that the stick is FAT32 and that the files aren’t inside another folder. Then install again.</li>
 <li>If there is no CFW entry either, Remote HMI may be off. Let us know. The <a href="#scanner">PC scanner</a> can check it.</li>
 </ol></div></details>
 <details><summary>“No app USB detected”</summary><div class="in"><p>CFW can’t find the <code>plugins</code> folder. Either it isn’t at the top level of the stick, or the stick isn’t FAT32. Copy the files again and compare with the picture in <a href="#install">Install from the USB stick</a>.</p></div></details>
-<details><summary>The gauges are empty</summary><div class="in"><p>Check that the ignition is on and no other diagnostic tool is connected. A few empty values are normal. If the engine control unit doesn’t respond at all, send us the recording. We may ask you to check the car with the <a href="#scanner">PC scanner</a>.</p></div></details>
+<details><summary>The gauges are empty</summary><div class="in"><p>Check that the ignition is on and no other diagnostic tool is connected. A few empty values are normal. If the engine control module doesn’t respond at all, send us the recording. We may ask you to check the car with the <a href="#scanner">PC scanner</a>.</p></div></details>
+<details><summary>Back to version 0.5.9</summary><div class="in"><p>Use this if the new version causes trouble. It also works when Gremlin no longer opens.</p><ol>
+<li>Download <code>Gremlin-Rollback-….zip</code> from the <a href="./downloads.html">Downloads page</a> and unzip it straight onto an empty FAT32 stick, just like the dashboard.</li>
+<li>Park and turn the ignition on. Insert the stick once the menu responds. You don’t have to open anything.</li>
+<li>Wait for “DONE - RESTARTING CIC” and the restart. <b>Do not remove the stick or cut the power before that.</b></li>
+</ol><p>Your settings and recordings stay. About 4.4 MB must be free, otherwise nothing is changed. Inserting a stick with an older version isn’t enough: CFW doesn’t replace a newer version with an older one.</p></div></details>
 <details><summary>The CIC keeps restarting</summary><div class="in"><ol>
 <li>Insert a recovery stick with <code>stick4-no-autostart</code> and leave it in.</li>
 <li>If the CIC now stays on, remove the app in <b>Settings → CFW</b>.</li>
@@ -260,7 +271,7 @@
 <ul>
 <li>your head unit isn’t supported, or you don’t know which one you have;</li>
 <li>Remote HMI is off or missing;</li>
-<li>the dashboard can’t reach a control unit;</li>
+<li>the dashboard can’t reach a control module;</li>
 <li>we ask you to.</li>
 </ul>
 <p><b>You need</b> a laptop with Windows 10 or 11 and a USB K+DCAN cable with an FTDI chip and its driver installed. The scanner is for the E-series, except the X5 E53. It installs nothing in the car and only reads.</p>
@@ -274,13 +285,13 @@
 <li>Read the result and press Enter to save it. The ZIP is in the <code>gremlin-reports</code> folder.</li>
 </ol>
 <p>Do not drive with the laptop connected. The program doesn’t use the internet. You send the report yourself.</p>
-<details><summary>What is in the report?</summary><div class="in"><p>Which control units responded, their versions, which gauges are possible, what’s missing, and whether Remote HMI is on. The full VIN is not in it, only the four-character type code.</p></div></details>
+<details><summary>What is in the report?</summary><div class="in"><p>Which control modules responded, their versions, which gauges are possible, what’s missing, and whether Remote HMI is on. The full VIN is not in it, only the four-character type code.</p></div></details>
 <details><summary>Car built before March 2007</summary><div class="in"><p>These cars use the K-line. We’ve never tried this in a real car.</p><ol>
 <li>If your cable has a switch, set it to K-line (pins 7 and 8 connected). The seller of the cable can tell you how.</li>
 <li>Answer 2 when the program asks about the year.</li>
-<li>If no unit responds, move the switch to the other position and scan once more.</li>
+<li>If no module responds, move the switch to the other position and scan once more.</li>
 <li>Keep both reports. Silence is a result too.</li>
-</ol><p>If this works, a PC can read the units. It doesn’t prove that a retrofitted CIC can reach them.</p></div></details>
+</ol><p>If this works, a PC can read the modules. It doesn’t prove that a retrofitted CIC can reach them.</p></div></details>
 <details><summary>The scanner finds nothing</summary><div class="in"><ul>
 <li>Check the ignition, the cable driver, the switch on the cable, and the port number.</li>
 <li>Save the ZIP, even if it is incomplete.</li>
@@ -294,11 +305,12 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Tests"><table>
 <thead><tr><th>Part</th><th>Tested on a PC</th><th>Tested in a car</th></tr></thead>
 <tbody>
-<tr><td>Dashboard 0.5.5</td><td>Yes, with simulated cars</td><td><b class="part">Partly.</b> It runs and records in the first few cars. We haven’t compared its values with BMW’s own tools yet</td></tr>
+<tr><td>Dashboard 0.5.10</td><td>Yes, with simulated cars</td><td><b class="part">Partly.</b> Installed and started in one car. We haven’t compared its values with BMW’s own tools yet</td></tr>
 <tr><td>Scanner 1.3</td><td>Yes, with simulated cars. Not on a real Windows PC or with a real cable</td><td><b class="no">No</b></td></tr>
 <tr><td>N55 engine values</td><td>Yes</td><td>Only with an earlier program</td></tr>
 <tr><td>Other gasoline engines, all diesels, transmissions</td><td>Yes</td><td><b class="no">No</b></td></tr>
 <tr><td>Camera and parking display take over the screen</td><td>Simulated only</td><td><b class="part">In one car,</b> parked. Check it in yours</td></tr>
+<tr><td>Way back to 0.5.9</td><td>Yes, with a simulated CIC</td><td><b class="no">No</b></td></tr>
 <tr><td>Recovery files</td><td>Yes, with a simulated CIC</td><td><b class="no">Not all of them</b></td></tr>
 </tbody>
 </table></div>
@@ -346,7 +358,7 @@
 <div class="sec" id="path-ru">
 <h2>Как всё проходит</h2>
 <ol class="steps">
-<li><a href="./downloads.html?lang=ru">Скачай свою сборку</a> по номеру заявки и скопируй её на флешку.</li>
+<li><a href="./downloads.html?lang=ru">Скачай свою сборку</a> по номеру заявки и распакуй её на флешку.</li>
 <li>Припаркуйся и <a href="#install-ru">установи приборку с флешки</a>.</li>
 <li>При <a href="#first-ru">первом запуске</a> согласись на запись. Что стоит в машине, приборка выяснит сама.</li>
 <li><a href="#drive-ru">Прокатись как обычно</a>, хватит нескольких минут. Запись остановится сама.</li>
@@ -369,8 +381,8 @@
 </tbody>
 </table></div>
 <p><b>Не знаешь, что у тебя стоит?</b> Заранее выяснять не нужно. Вставь флешку: программа проверит машину и покажет итог в разделе «Этот автомобиль».</p>
-<details><summary>Что такое Remote HMI?</summary><div class="in"><p>Это функция магнитолы, которая пускает на экран дополнительные программы. Если она выключена, добавленных программ не будет в меню, а наша флешка её не включает. Если в меню уже есть добавленный пункт CarPlay, это хороший признак.</p><p>Если после флешки в настройках не появился пункт CFW, напиши нам. Инструкций по кодированию мы не даём.</p></div></details>
-<details><summary>Какие двигатели?</summary><div class="in"><p><b>Бензин:</b> N43, N45, N46, N52, N53, N54, N55, N62, N63, S63, S65.</p><p><b>Дизель:</b> E90 335d, E70 35d и другие машины, чей блок двигателя программа узнаёт.</p><p>Программа спрашивает у блоков двигателя и коробки, кто они, и опирается на их ответ. Если блок ей незнаком, его значений не будет. Остальные блоки свои покажут.</p><p>Машины со свапом двигателя рассматриваем индивидуально.</p></div></details>
+<details><summary>Что такое Remote HMI?</summary><div class="in"><p>Это функция магнитолы, которая пускает на экран дополнительные программы. Если она выключена, добавленных программ не будет в меню, а наша флешка её не включает. Если в меню уже есть добавленный пункт CarPlay, это хороший признак.</p><p>Если после флешки в настройках не появился пункт CFW, напиши нам. Включить Remote HMI может сервис или кодировщик с программой BMW. Инструкций по кодированию мы не даём.</p></div></details>
+<details><summary>Какие двигатели?</summary><div class="in"><p><b>Бензин:</b> N43, N45, N46, N52, N53, N54, N55, N62, N63, S63, S65.</p><p><b>Дизель:</b> M47, N47, M57 и N57, если программа знает блок двигателя. Она знает 16 таких блоков.</p><p>Программа спрашивает у блоков двигателя и коробки, кто они, и опирается на их ответ. Если блок ей незнаком, его значений не будет. Остальные блоки свои покажут.</p><p>Машины со свапом двигателя рассматриваем индивидуально.</p></div></details>
 <details><summary>Машина выпущена до марта 2007, а CIC поставили позже?</summary><div class="in"><p>Мы пока не знаем, достаёт ли CIC в таких машинах до блока двигателя. Начни со <a href="#scanner-ru">сканера на ПК</a>.</p></div></details>
 <p class="note">Даже если машина подходит, мы не можем гарантировать, что в ней всё заработает.</p>
 </div>
@@ -383,6 +395,7 @@
 <li>Рабочий USB-разъём, подключённый к магнитоле.</li>
 <li><b>Две флешки FAT32.</b> Одна для установки и записи. Вторая для восстановления: заранее распакуй <code>Gremlin-Recovery.zip</code> и скопируй на неё содержимое папки <code>stick5-uninstall-cfw</code>. Открой эту флешку: сразу должны быть видны <code>CFW</code>, <code>licenses</code> и <code>copie_scr.sh</code>. <b>Без неё не устанавливай.</b></li>
 <li><b>Подпиши обе флешки.</b> Никогда не копируй файлы восстановления и установки на одну флешку: часть имён у них совпадает.</li>
+<li><b>Свободное место в магнитоле:</b> около 5,2 МБ для установки и 60 МБ для записи. Проверять самому не нужно: флешка измерит место до того, как что-то изменит.</li>
 <li>Зарядное устройство, если дело затянется. С BMW о напряжении аккумулятора лучше не спорить.</li>
 </ul>
 </div>
@@ -393,22 +406,22 @@
 <h3>1. Подготовь флешку на компьютере</h3>
 <ol class="steps">
 <li>Возьми пустую флешку FAT32. Если её нужно форматировать, сначала сохрани свои файлы: <b>форматирование стирает с флешки всё.</b></li>
-<li>Распакуй <code>Gremlin-Dashboard-….zip</code> на компьютере. <b>Windows:</b> нажми на файл правой кнопкой и выбери «Извлечь все». <b>Mac:</b> дважды щёлкни по файлу. Safari мог уже распаковать его сам.</li>
-<li>Открывай папки, пока не увидишь папку <code>stick</code>. Зайди в неё.</li>
-<li>Скопируй на флешку всё, что лежит <b>внутри</b> <code>stick</code>. Не саму папку и не ZIP. Ничего не переименовывай.</li>
-<li>Открой флешку и сравни. Сразу должны быть видны ровно эти пять имён. Потом безопасно извлеки флешку.</li>
+<li>Распакуй <code>Gremlin-Dashboard-….zip</code> прямо на флешку. <b>Windows:</b> нажми на файл правой кнопкой, выбери «Извлечь все» и укажи саму флешку, например <code>E:\</code>. Имя папки, которое Windows допишет в конце пути, удали. <b>Mac:</b> дважды щёлкни по файлу, открой новую папку и перетащи на флешку всё, что лежит <b>внутри</b> неё. Safari мог уже распаковать файл сам.</li>
+<li>Ничего не переименовывай и не копируй сам ZIP.</li>
+<li>Открой флешку и сравни. Сразу должны быть видны ровно эти шесть имён. Потом безопасно извлеки флешку.</li>
 </ol>
 <div class="trees">
 <figure class="tree ok"><figcaption>Правильно</figcaption><pre><code>USB
 ├─ CFW/
+├─ GREMLIN/
 ├─ plugins/
 ├─ licenses/
 ├─ copie_scr.sh
 └─ LEEME.TXT</code></pre></figure>
 <figure class="tree bad"><figcaption>Неправильно: лишняя папка</figcaption><pre><code>USB
-└─ stick/
+└─ Gremlin-…/
    ├─ CFW/
-   ├─ plugins/
+   ├─ GREMLIN/
    └─ …</code></pre></figure>
 <figure class="tree bad"><figcaption>Неправильно: ZIP не распакован</figcaption><pre><code>USB
 └─ Gremlin-….zip</code></pre></figure>
@@ -422,21 +435,23 @@
 <li>Открой <b>Настройки → CFW → Install and manage apps → + Gremlin Dashboard Beta</b> и дождись окончания.</li>
 <li>Флешку не вынимай: на неё сохранится запись.</li>
 </ol>
-<p>Уже стоит более ранняя Gremlin Dashboard Beta? Флешка обновит её, сохранит настройки и один раз перезапустит CIC.</p>
+<p>Уже стоит более ранняя Gremlin Dashboard Beta? Тогда шаг 4 не нужен. Флешка обновит её, сохранит настройки и один раз перезапустит CIC. До этого флешку не вынимай.</p>
+<details><summary>«NOT ENOUGH SPACE»</summary><div class="in"><p>В магнитоле мало места, и <b>ничего не изменилось</b>. Вынь флешку и открой на компьютере <code>GREMLIN_SPACE.TXT</code>. Там написано, сколько не хватает и сколько занимает каждая установленная программа.</p><p>Ненужную программу можно удалить: <b>Настройки → CFW → Install and manage apps</b>, выбери её, нажми <b>Remove</b>, перезапусти CIC и снова вставь флешку. Чужие программы наша флешка никогда не удаляет. Не удаляй папки в CIC вручную.</p><p>Не знаешь, что убрать? Пришли нам <code>GREMLIN_SPACE.TXT</code> в ZIP, прежде чем что-то удалять.</p></div></details>
 </div>
 
 <div class="sec" id="first-ru">
 <h2>Первый запуск</h2>
 <p>Машина стоит на открытом воздухе, стояночный тормоз включён. Другую диагностику не подключай.</p>
 <ol class="steps">
-<li>Открой <b>Информация об автомобиле → Gremlin Dashboard Beta → Open</b>.</li>
-<li>Выбери <b>Записать первую поездку</b>. До твоего ответа программа ничего не запрашивает у машины.</li>
-<li>Заведи двигатель. Программа определит машину и покажет приборы.</li>
-<li><b>Стой на месте, пока не прочитаны сохранённые ошибки.</b> Программа читает их, только когда машина стоит. Нажимай BACK до стартовой страницы и открой <b>Этот автомобиль → Запись поездки</b>. Пока чтение идёт, в первой строке написано «блоки … из …». Всё готово, когда там появится «в движении 0 из 150 с». В нашей машине это заняло около двух минут.</li>
+<li>Заведи двигатель. Потом открой <b>Информация об автомобиле → Gremlin Dashboard Beta → Open</b>.</li>
+<li>Кнопкой <b>Language</b> выбери язык, затем <b>Записать первую поездку</b>. До твоего ответа программа ничего не запрашивает у машины.</li>
+<li><b>Стой на месте, пока на экране «Первичное сканирование».</b> Программа определяет машину и читает сохранённые ошибки. Это не дольше четырёх минут. Ничего не нажимай.</li>
+<li>Потом приборы откроются сами. Проверь, что на них появились значения.</li>
 <li>Держа ногу на тормозе, включи заднюю передачу. Камера или парктроник должны сразу сменить Gremlin на экране. <b>Если этого не произошло, прекрати тест и не езди с Gremlin на экране.</b></li>
 <li>Нажми MENU, потом MEDIA. Проверь, что штатные экраны работают. Если есть CarPlay, проверь и его.</li>
 </ol>
-<details><summary>Чтение ошибок не заканчивается</summary><div class="in"><p>Отвечают не все блоки, и само по себе это не страшно. Если за пять минут строка не сменилась, переходи к следующим шагам. Запись всё равно пригодится, просто в ней будут не все ошибки. Прочитать их можно позже, об этом сказано в разделе <a href="#drive-ru">Поездка с записью</a>: «Запись полная, но прочитаны не все ошибки».</p><p>Если написано «скорость неизвестна», программа не может понять, стоит ли машина. Тогда она не читает ошибки, а запись остановится не через 150 секунд движения, а самое позднее через 20 минут.</p></div></details>
+<figure class="shot"><img src="./scan-ru.webp" width="1280" height="480" loading="lazy" alt="Страница Gremlin «Первичное сканирование»: ЭБУ двигателя, ответившие блоки, прочитанная память ошибок"><figcaption>Первичное сканирование. Снимок из симулятора, не из машины.</figcaption></figure>
+<details><summary>Нажал кнопку или поехал слишком рано</summary><div class="in"><p>Ничего не потеряно, чтение продолжится в фоне. Если в конце каких-то ошибок не хватит, их можно прочитать позже: смотри «Прочитаны не все ошибки» в разделе <a href="#drive-ru">Поездка с записью</a>.</p><p>Отвечают не все блоки, и само по себе это не страшно. Молчащий блок программа спрашивает не больше двух раз.</p></div></details>
 <p class="note">Gremlin открывается, только когда его открываешь ты. Сам он не запускается: ни после перезапуска, ни когда машина поехала.</p>
 <p class="note">Если штатная функция работает неправильно, остановись и открой раздел <a href="#trouble-ru">Если что-то пошло не так</a>.</p>
 </div>
@@ -446,12 +461,12 @@
 <div class="risk"><h3>Не смотри в Gremlin на ходу</h3><p>Запись идёт в фоне, что бы ни было на экране. Перед поездкой нажми MENU и не трогай программу.</p></div>
 <ol class="steps">
 <li>Нажми MENU и поезжай как обычно.</li>
-<li>Через 150 секунд движения запись остановится сама. Стоянка не считается. Если к этому времени прочитаны не все ошибки, понадобится ещё до 30 секунд движения, потом запись закончится без них.</li>
+<li>Через 150 секунд движения запись остановится сама. Стоянка не считается. Если ошибки ещё читаются, может понадобиться до 5 минут движения.</li>
 <li>Припаркуйся, но зажигание не выключай. Файл <code>gremlin-flight-….zip</code> сам сохранится на флешку. Вынимай её, когда появится «Запись сохранена».</li>
 <li><b>Не уезжая, <a href="#report-ru">отправь первый отчёт</a>.</b></li>
 </ol>
-<details><summary>«Запись полная, но прочитаны не все ошибки»</summary><div class="in"><p>С записью всё в порядке, отправляй её. Просто стоянка перед поездкой была слишком короткой. В первых записях тестеров было так же. Это <b>не значит, что ошибок в машине нет</b>.</p><p>Чтобы их добавить, припаркуйся, не выключай зажигание, выбери <b>Ошибки → Прочитать все блоки</b>, дождись конца и нажми <b>Сохранить отчёт</b>.</p></div></details>
-<details><summary>На флешке нет файла</summary><div class="in"><p>Вставь флешку и выбери <b>Этот автомобиль → Запись поездки → Копия на USB</b>.</p><p>Если написано «Номер кузова не назвал ни один блок», программа не смогла проверить, нет ли в файле твоего VIN, и поэтому сама его не копирует. Сохрани файл вручную и просмотри перед отправкой.</p></div></details>
+<details><summary>«Прочитаны не все ошибки»</summary><div class="in"><p>О поездке и об ошибках Gremlin сообщает отдельно. С записью всё в порядке, отправляй её. Просто память ошибок прочитана не у всех блоков. Это <b>не значит, что ошибок в машине нет</b>.</p><p>Чтобы их добавить, припаркуйся, не выключай зажигание, выбери <b>Ошибки → Прочитать все блоки</b>, дождись конца и нажми <b>Сохранить отчёт</b>.</p></div></details>
+<details><summary>На флешке нет файла</summary><div class="in"><p>Вставь флешку и выбери <b>Этот автомобиль → Запись поездки → Копия на USB</b>.</p><p>Если написано «VIN не назвал ни один блок», программа не смогла проверить, нет ли в файле твоего VIN, и поэтому сама его не копирует. Сохрани файл вручную и просмотри перед отправкой.</p></div></details>
 <details><summary>Записать ещё раз</summary><div class="in"><p>Выбери <b>Этот автомобиль → Запись поездки</b>. Так же можно начать запись, если сначала был ответ «Не сейчас». На магнитоле нужно 60 МБ свободного места, хранится шесть записей.</p><p>Запись никогда не идёт дольше 20 минут. Она остановится и в том случае, если зажигание выключено около минуты.</p></div></details>
 <details><summary>Что внутри файла?</summary><div class="in"><p>Все запросы и ответы: скорость, температуры, пробег, сохранённые ошибки. Номера VIN, которые назвали блоки, удалены. Отказы и неизвестные ответы остаются, они нам нужны. Координат, имени и данных ключей там нет.</p></div></details>
 </div>
@@ -461,6 +476,7 @@
 <p>Нам они помогут, но это не обязательно. Дождись конца записи.</p>
 <ul>
 <li><b>Отчёт о совместимости:</b> <b>Этот автомобиль → Проверить автомобиль</b>, затем со вставленной флешкой <b>Сохранить отчёт</b>. В нём видно, на что отвечает машина. VIN в нём нет.</li>
+<li><b>Проверка связи, если значений не хватает:</b> <b>Этот автомобиль → Проверить связь</b>, до шести минут, затем <b>Сохранить отчёт</b>. Программа только читает.</li>
 <li><b>Выключенное зажигание:</b> через несколько секунд на приборах должно быть «нет данных», а не ноль и не последнее число.</li>
 <li><b>Сверка с ISTA или INPA:</b> запиши показания Gremlin и время, закрой его и прочитай те же значения другой программой. Никогда не запускай их одновременно. Следи за единицами: 13,8 В — это 13800 мВ, 1000 гПа — это 100 кПа.</li>
 </ul>
@@ -471,13 +487,15 @@
 <dl>
 <dt>нет данных</dt><dd>Сейчас машина не отдаёт это значение. Это не ноль.</dd>
 <dt>нет ответа</dt><dd>Блок не ответил на последний запрос. Часто значение возвращается само.</dd>
+<dt>СТАРОЕ</dt><dd>Серое число — это последнее показание и его возраст. Если нового не будет, оно исчезнет.</dd>
 <dt>не проверено</dt><dd>Мы умеем расшифровать значение, но ни разу не сверяли его на машине. Не полагайся на него.</dd>
-<dt>предположение, не подтверждено</dt><dd>Мы не уверены, что оно означает. Не полагайся на число.</dd>
+<dt>косвенно</dt><dd>Мы не уверены, что оно означает. Не полагайся на число.</dd>
 <dt>шкала неясна</dt><dd>Число можно понять двояко, поэтому мы его не показываем.</dd>
 </dl>
-<p><b>Ошибки.</b> На стоящей машине выбери <b>Ошибки → Прочитать все блоки</b>. «Нет ответа», «не поддерживается» и «не прочитано» не значат «ошибок нет». Список можно сохранить, но не стереть. Да, даже ту, с 2014 года.</p>
+<p><b>Ошибки.</b> На стоящей машине выбери <b>Ошибки → Прочитать все блоки</b>. «Нет ответа» и «не прочитано» не значат «ошибок нет». Список можно сохранить, но не стереть. Да, даже ту, с 2014 года.</p>
 <p><b>Масло.</b> Уровень показан в миллиметрах у датчика. Это не литры и не «мин/макс». Хватает ли масла, проверяй штатным замером BMW. Если Gremlin может прочитать в твоей машине только датчик-выключатель давления масла (на экране он подписан «Реле давления масла»), ты увидишь состояние выключателя, а не давление.</p>
-<p><b>Шины.</b> Если давление в шине около 6,4 бар, датчик ничего не передаёт. Это известная ошибка этой сборки, а не настоящее давление.</p>
+<p><b>Шины.</b> «Нет данных датчика» значит, что датчик в колесе молчит. О самом давлении это ничего не говорит, проверь манометром.</p>
+<p><b>Тахометр.</b> Конец шкалы зависит от двигателя: 6000 у дизелей, 5500 у M57 в E70 и E71. На твоём щитке другое число? Поменяй его в <b>Настройки → Шкала оборотов</b>. Красную зону Gremlin не рисует: в данных BMW её нет.</p>
 <p><b>Дизель.</b> Ни один параметр двигателя ещё не сверяли на машине. Если блок двигателя отказался отвечать, остальные блоки всё равно покажут свои данные. Это не обязательно говорит о неисправности машины.</p>
 <p><b>Бензин.</b> Если числа кажутся странными, выключи <b>Настройки → Читать параметры вместе</b> и сравни ещё раз.</p>
 <p class="note">Чтобы читать несколько параметров, программа, как и программы BMW, создаёт в блоке двигателя временный список. В память ошибок и кодировку она ничего не пишет. Не используй её одновременно с другой диагностикой.</p>
@@ -488,7 +506,7 @@
 <div class="first"><h3>Первый отчёт — это важно</h3><p>Отправь его сразу после первой записи, когда припаркуешься: ZIP с флешки и пару слов. Что-то не заработало? Отправь отчёт, даже если файла нет.</p></div>
 <ol class="steps">
 <li>Введи номер заявки на <a href="./downloads.html?lang=ru">странице загрузки</a> и нажми <b>Открыть форму отчёта</b>. Твои данные в ней уже заполнены.</li>
-<li>Проверь версию: <code>Gremlin Dashboard 0.5.5</code> или <code>Gremlin Scanner 1.3</code>, если это был сканер.</li>
+<li>Проверь версию: <code>Gremlin Dashboard 0.5.10</code> или <code>Gremlin Scanner 1.3</code>, если это был сканер.</li>
 <li>Выбери результат и отметь, что удалось проверить.</li>
 <li>Напиши по порядку: какие были действия, что ожидалось и что вышло. «Оно само» — это про BMW, а не про отчёт. VIN и контакты не указывай.</li>
 <li>Приложи один ZIP до 10 МБ: запись с флешки, <code>gremlin-flight-….zip</code>. Она лежит прямо на флешке, не в папке. Не редактируй её. Нет записи? Отправь отчёт без файла.</li>
@@ -510,11 +528,16 @@
 </ol></div></details>
 <details><summary>Программы нет в меню</summary><div class="in"><ol>
 <li>Один раз перезапусти CIC.</li>
-<li>Проверь, что флешка в формате FAT32, а содержимое <code>stick</code> не лежит внутри другой папки. Затем установи снова.</li>
+<li>Проверь, что флешка в формате FAT32, а файлы не лежат внутри другой папки. Затем установи снова.</li>
 <li>Если нет и пункта CFW, возможно, выключен Remote HMI. Напиши нам. Проверить это может <a href="#scanner-ru">сканер на ПК</a>.</li>
 </ol></div></details>
 <details><summary>«No app USB detected»</summary><div class="in"><p>CFW не находит папку <code>plugins</code>. Либо она лежит не в корне флешки, либо флешка не в формате FAT32. Скопируй файлы заново и сравни с картинкой в разделе <a href="#install-ru">Установка с флешки</a>.</p></div></details>
 <details><summary>Приборы пустые</summary><div class="in"><p>Проверь, что зажигание включено и другая диагностика не подключена. Несколько пустых значений — это нормально. Если блок двигателя не отвечает совсем, пришли запись. Возможно, мы попросим проверить машину <a href="#scanner-ru">сканером на ПК</a>.</p></div></details>
+<details><summary>Вернуться на версию 0.5.9</summary><div class="in"><p>Это на случай, если с новой версией что-то не так. Работает, даже если Gremlin больше не открывается.</p><ol>
+<li>Скачай <code>Gremlin-Rollback-….zip</code> на <a href="./downloads.html?lang=ru">странице загрузки</a> и распакуй прямо на пустую флешку FAT32, так же, как приборку.</li>
+<li>Припаркуйся и включи зажигание. Вставь флешку, когда меню начнёт отвечать. На экране ничего открывать не нужно.</li>
+<li>Дождись надписи «DONE - RESTARTING CIC» и перезапуска. <b>До этого не вынимай флешку и не отключай питание.</b></li>
+</ol><p>Настройки и записи останутся. Нужно около 4,4 МБ свободного места, иначе ничего не изменится. Просто вставить флешку со старой версией мало: CFW не заменяет новую версию старой.</p></div></details>
 <details><summary>CIC постоянно перезапускается</summary><div class="in"><ol>
 <li>Вставь флешку восстановления с <code>stick4-no-autostart</code> и не вынимай её.</li>
 <li>Если CIC больше не перезапускается, удали программу в <b>Настройки → CFW</b>.</li>
@@ -578,11 +601,12 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Проверки"><table>
 <thead><tr><th>Часть</th><th>Проверено на ПК</th><th>Проверено на машине</th></tr></thead>
 <tbody>
-<tr><td>Приборка 0.5.5</td><td>Да, с имитацией машин</td><td><b class="part">Частично.</b> Работает и ведёт запись в первых машинах. С программами BMW её значения ещё не сверяли</td></tr>
+<tr><td>Приборка 0.5.10</td><td>Да, с имитацией машин</td><td><b class="part">Частично.</b> Установлена и запущена в одной машине. С программами BMW её значения ещё не сверяли</td></tr>
 <tr><td>Сканер 1.3</td><td>Да, с имитацией машин. На настоящей Windows и с настоящим кабелем — нет</td><td><b class="no">Нет</b></td></tr>
 <tr><td>Параметры двигателя N55</td><td>Да</td><td>Только с более ранней программой</td></tr>
 <tr><td>Остальные бензиновые, все дизели, коробки</td><td>Да</td><td><b class="no">Нет</b></td></tr>
 <tr><td>Камера и парктроник занимают экран</td><td>Только имитация</td><td><b class="part">На одной машине,</b> на стоянке. Проверь на своей</td></tr>
+<tr><td>Возврат на 0.5.9</td><td>Да, на имитации CIC</td><td><b class="no">Нет</b></td></tr>
 <tr><td>Файлы восстановления</td><td>Да, с имитацией CIC</td><td><b class="no">Не все</b></td></tr>
 </tbody>
 </table></div>
@@ -629,7 +653,7 @@
 <div class="sec" id="path-de">
 <h2>So läuft es ab</h2>
 <ol class="steps">
-<li><a href="./downloads.html?lang=de">Lade deinen Build</a> mit deiner Bewerbungsnummer herunter und kopiere ihn auf einen USB-Stick.</li>
+<li><a href="./downloads.html?lang=de">Lade deinen Build</a> mit deiner Bewerbungsnummer herunter und entpacke ihn auf einen USB-Stick.</li>
 <li>Parke und <a href="#install-de">installiere ihn vom Stick</a>.</li>
 <li>Stimme beim <a href="#first-de">ersten Start</a> der Aufzeichnung zu. Was in deinem Auto steckt, findet das Dashboard selbst heraus.</li>
 <li><a href="#drive-de">Fahr ganz normal</a> ein paar Minuten. Die Aufzeichnung endet von selbst.</li>
@@ -637,7 +661,7 @@
 </ol>
 <p>Gremlin zeigt Instrumente, eine Ölseite und gespeicherte Fehler. Denn eine Motorkontrollleuchte ist noch keine Diagnose.</p>
 <p>Es löscht keine Fehler, codiert nichts, setzt keine Adaptionen zurück und startet keine Bauteiltests.</p>
-<p class="note">Das Programm im Auto spricht bisher nur Englisch und Russisch. Die Menünamen von Gremlin und CFW stehen hier deshalb auf Englisch, genau wie auf dem Bildschirm.</p>
+<p class="note">Das Programm spricht Deutsch. Die Menüs von CFW bleiben Englisch und stehen hier genau so, wie du sie auf dem Bildschirm siehst.</p>
 </div>
 
 <div class="sec" id="fit-de">
@@ -652,9 +676,9 @@
 <tr><td>CIC MID, NBT, NBT EVO, EntryNav2 oder jede andere</td><td><b class="no">Nein</b></td></tr>
 </tbody>
 </table></div>
-<p><b>Du weißt nicht, was bei dir verbaut ist?</b> Das musst du vorher nicht klären. Steck den Stick ein: Das Programm prüft das Auto und zeigt das Ergebnis unter „This car“.</p>
-<details><summary>Was ist Remote HMI?</summary><div class="in"><p>Eine Funktion der Headunit, mit der zusätzliche Programme den Bildschirm nutzen dürfen. Ist sie aus, erscheinen solche Programme nicht im Menü, und unser Stick schaltet sie nicht ein. Hast du schon einen nachgerüsteten CarPlay-Eintrag im Menü, ist das ein gutes Zeichen.</p><p>Gibt es nach dem Stick keinen CFW-Eintrag in den Einstellungen, schreib uns. Anleitungen zum Codieren geben wir nicht.</p></div></details>
-<details><summary>Welche Motoren?</summary><div class="in"><p><b>Benziner:</b> N43, N45, N46, N52, N53, N54, N55, N62, N63, S63 und S65.</p><p><b>Diesel:</b> E90 335d, E70 35d und andere Autos, deren Motorsteuergerät das Programm erkennt.</p><p>Das Programm fragt Motor- und Getriebesteuergerät, wer sie sind, und richtet sich nach der Antwort. Kennt es ein Steuergerät nicht, zeigt es dafür keine Werte. Die anderen zeigen ihre trotzdem.</p><p>Autos mit Motorumbau sehen wir uns einzeln an.</p></div></details>
+<p><b>Du weißt nicht, was bei dir verbaut ist?</b> Das musst du vorher nicht klären. Steck den Stick ein: Das Programm prüft das Auto und zeigt das Ergebnis unter „Dieses Auto“.</p>
+<details><summary>Was ist Remote HMI?</summary><div class="in"><p>Eine Funktion der Headunit, mit der zusätzliche Programme den Bildschirm nutzen dürfen. Ist sie aus, erscheinen solche Programme nicht im Menü, und unser Stick schaltet sie nicht ein. Hast du schon einen nachgerüsteten CarPlay-Eintrag im Menü, ist das ein gutes Zeichen.</p><p>Gibt es nach dem Stick keinen CFW-Eintrag in den Einstellungen, schreib uns. Einschalten kann Remote HMI eine Werkstatt oder ein Codierer mit der Software von BMW. Anleitungen zum Codieren geben wir nicht.</p></div></details>
+<details><summary>Welche Motoren?</summary><div class="in"><p><b>Benziner:</b> N43, N45, N46, N52, N53, N54, N55, N62, N63, S63 und S65.</p><p><b>Diesel:</b> M47, N47, M57 und N57, wenn das Programm das Motorsteuergerät kennt. Es kennt 16 davon.</p><p>Das Programm fragt Motor- und Getriebesteuergerät, wer sie sind, und richtet sich nach der Antwort. Kennt es ein Steuergerät nicht, zeigt es dafür keine Werte. Die anderen zeigen ihre trotzdem.</p><p>Autos mit Motorumbau sehen wir uns einzeln an.</p></div></details>
 <details><summary>Vor März 2007 gebaut, CIC nachgerüstet?</summary><div class="in"><p>Wir wissen noch nicht, ob das CIC in diesen Autos das Motorsteuergerät erreicht. Fang mit dem <a href="#scanner-de">PC-Scanner</a> an.</p></div></details>
 <p class="note">Auch wenn dein Auto passt, können wir nicht garantieren, dass darin alles funktioniert.</p>
 </div>
@@ -667,6 +691,7 @@
 <li>Einen funktionierenden USB-Anschluss, der mit der Headunit verbunden ist.</li>
 <li><b>Zwei USB-Sticks, FAT32.</b> Einen für die Installation und die Aufzeichnung. Den anderen für die Wiederherstellung: Entpacke vorab <code>Gremlin-Recovery.zip</code> und kopiere den Inhalt des Ordners <code>stick5-uninstall-cfw</code> darauf. Wenn du diesen Stick öffnest, solltest du <code>CFW</code>, <code>licenses</code> und <code>copie_scr.sh</code> sehen. <b>Installiere nicht ohne ihn.</b></li>
 <li><b>Beschrifte beide Sticks.</b> Kopiere niemals Wiederherstellungs- und Installationsdateien auf denselben Stick: Einige Dateinamen sind gleich.</li>
+<li><b>Freier Platz in der Headunit:</b> etwa 5,2 MB für die Installation und 60 MB für die Aufzeichnung. Du musst das nicht selbst prüfen. Der Stick misst nach, bevor er etwas ändert.</li>
 <li>Ein Ladegerät für die Batterie, falls es länger dauert. Mit einem BMW diskutiert man nicht über Batteriespannung.</li>
 </ul>
 </div>
@@ -677,22 +702,22 @@
 <h3>1. Stick am Computer vorbereiten</h3>
 <ol class="steps">
 <li>Nimm einen leeren FAT32-Stick. Musst du ihn formatieren, sichere vorher deine Dateien: <b>Beim Formatieren wird alles auf dem Stick gelöscht.</b></li>
-<li>Entpacke <code>Gremlin-Dashboard-….zip</code> am Computer. <b>Windows:</b> Klick mit der rechten Maustaste auf die Datei und wähle „Alle extrahieren“. <b>Mac:</b> Doppelklick auf die Datei. Vielleicht hat Safari sie schon entpackt.</li>
-<li>Öffne die Ordner, bis du einen namens <code>stick</code> siehst. Öffne ihn.</li>
-<li>Kopiere alles, was <b>in</b> <code>stick</code> liegt, auf den USB-Stick. Nicht den Ordner selbst und nicht das ZIP. Benenne nichts um.</li>
-<li>Öffne den USB-Stick und vergleiche. Du solltest sofort genau diese fünf Einträge sehen. Wirf den Stick danach sicher aus.</li>
+<li>Entpacke <code>Gremlin-Dashboard-….zip</code> direkt auf den USB-Stick. <b>Windows:</b> Klick mit der rechten Maustaste auf die Datei, wähle „Alle extrahieren“ und als Ziel den Stick selbst, zum Beispiel <code>E:\</code>. Lösch den Ordnernamen, den Windows am Ende des Pfads anhängt. <b>Mac:</b> Doppelklick auf die Datei, öffne den neuen Ordner und zieh alles, was <b>darin</b> liegt, auf den Stick. Vielleicht hat Safari die Datei schon entpackt.</li>
+<li>Benenne nichts um und kopiere nicht das ZIP selbst.</li>
+<li>Öffne den USB-Stick und vergleiche. Du solltest sofort genau diese sechs Einträge sehen. Wirf den Stick danach sicher aus.</li>
 </ol>
 <div class="trees">
 <figure class="tree ok"><figcaption>Richtig</figcaption><pre><code>USB
 ├─ CFW/
+├─ GREMLIN/
 ├─ plugins/
 ├─ licenses/
 ├─ copie_scr.sh
 └─ LEEME.TXT</code></pre></figure>
 <figure class="tree bad"><figcaption>Falsch: ein Ordner dazwischen</figcaption><pre><code>USB
-└─ stick/
+└─ Gremlin-…/
    ├─ CFW/
-   ├─ plugins/
+   ├─ GREMLIN/
    └─ …</code></pre></figure>
 <figure class="tree bad"><figcaption>Falsch: nicht entpackt</figcaption><pre><code>USB
 └─ Gremlin-….zip</code></pre></figure>
@@ -706,21 +731,23 @@
 <li>Öffne <b>Einstellungen → CFW → Install and manage apps → + Gremlin Dashboard Beta</b> und warte, bis es fertig ist.</li>
 <li>Lass den Stick stecken. Darauf wird die Aufzeichnung gespeichert.</li>
 </ol>
-<p>Du hast schon eine frühere Gremlin Dashboard Beta? Der Stick aktualisiert sie, behält deine Einstellungen und startet das CIC einmal neu.</p>
+<p>Du hast schon eine frühere Gremlin Dashboard Beta? Dann entfällt Schritt 4. Der Stick aktualisiert sie, behält deine Einstellungen und startet das CIC einmal neu. Zieh den Stick vorher nicht ab.</p>
+<details><summary>„NOT ENOUGH SPACE“</summary><div class="in"><p>Die Headunit ist zu voll, und <b>es wurde nichts geändert</b>. Zieh den Stick ab und öffne <code>GREMLIN_SPACE.TXT</code> am Computer. Dort steht, wie viel fehlt und wie viel jedes installierte Programm belegt.</p><p>Ein Programm, das du nicht mehr brauchst, kannst du entfernen: <b>Einstellungen → CFW → Install and manage apps</b>, wähle es aus, dann <b>Remove</b>, starte das CIC neu und steck den Stick wieder ein. Fremde Programme entfernt unser Stick nie. Lösch keine Ordner des CIC von Hand.</p><p>Nicht sicher, was weg kann? Schick uns <code>GREMLIN_SPACE.TXT</code> in einem ZIP, bevor du etwas löschst.</p></div></details>
 </div>
 
 <div class="sec" id="first-de">
 <h2>Erster Start</h2>
 <p>Bleib im Freien geparkt, mit angezogener Feststellbremse. Schließ kein anderes Diagnosegerät an.</p>
 <ol class="steps">
-<li>Öffne <b>Fahrzeuginfo → Gremlin Dashboard Beta → Open</b>.</li>
-<li>Wähle <b>Record the first drive</b> (erste Fahrt aufzeichnen). Bis zu deiner Antwort fragt das Programm nichts vom Auto ab.</li>
-<li>Starte den Motor. Das Programm erkennt das Auto und zeigt die Instrumente.</li>
-<li><b>Bleib stehen, bis die gespeicherten Fehler gelesen sind.</b> Das Programm liest sie nur, während das Auto steht. Drück BACK bis zur Startseite und öffne dann <b>This car → Record a drive</b>. Solange es arbeitet, steht in der ersten Zeile „control units … of …“. Fertig ist es, wenn dort „driven 0 of 150 s“ steht. In unserem eigenen Auto hat das etwa zwei Minuten gedauert.</li>
+<li>Starte den Motor. Öffne dann <b>Fahrzeuginfo → Gremlin Dashboard Beta → Open</b>.</li>
+<li>Wähle mit der Taste <b>Language</b> deine Sprache, dann <b>Erste Fahrt aufzeichnen</b>. Bis zu deiner Antwort fragt das Programm nichts vom Auto ab.</li>
+<li><b>Bleib stehen, solange „Erster Scan“ auf dem Bildschirm steht.</b> Das Programm erkennt das Auto und liest die gespeicherten Fehler. Das dauert höchstens vier Minuten. Drück so lange nichts.</li>
+<li>Danach öffnet sich das Dashboard von selbst. Prüf, ob die Instrumente Werte zeigen.</li>
 <li>Leg mit dem Fuß auf der Bremse den Rückwärtsgang ein. Die Kamera oder die Anzeige der Einparkhilfe muss Gremlin sofort ablösen. <b>Passiert das nicht, brich den Test ab und fahr nicht mit Gremlin auf dem Bildschirm.</b></li>
 <li>Drück MENU, dann MEDIA. Prüf, ob die originalen BMW-Anzeigen funktionieren. Hast du CarPlay, prüf auch das.</li>
 </ol>
-<details><summary>Das Lesen der Fehler wird nicht fertig</summary><div class="in"><p>Nicht jedes Steuergerät antwortet, und das allein ist kein Problem. Hat sich die Zeile nach fünf Minuten nicht geändert, mach mit den nächsten Schritten weiter. Die Aufzeichnung ist trotzdem nützlich, nur eben ohne alle Fehler. Du kannst sie später lesen: siehe „Complete, but not all faults were read“ unter <a href="#drive-de">Die aufgezeichnete Fahrt</a>.</p><p>Steht dort „speed not known“, kann das Programm nicht erkennen, ob das Auto steht. Dann liest es keine Fehler, und die Aufzeichnung endet nicht nach 150 Sekunden Fahrt, sondern spätestens nach 20 Minuten.</p></div></details>
+<figure class="shot"><img src="./scan-de.webp" width="1280" height="480" loading="lazy" alt="Gremlin-Seite „Erster Scan“: Motorsteuergerät, antwortende Steuergeräte, gelesene Fehlerspeicher"><figcaption>Erster Scan. Bild aus unserem Simulator, nicht aus einem Auto.</figcaption></figure>
+<details><summary>Zu früh gedrückt oder losgefahren?</summary><div class="in"><p>Es ist nichts verloren, das Lesen läuft im Hintergrund weiter. Fehlen am Ende noch Fehler, kannst du sie später lesen: siehe „Nicht alle Fehler wurden gelesen“ unter <a href="#drive-de">Die aufgezeichnete Fahrt</a>.</p><p>Nicht jedes Steuergerät antwortet, und das allein ist kein Problem. Ein stummes wird höchstens zweimal gefragt.</p></div></details>
 <p class="note">Gremlin öffnet sich nur, wenn du es öffnest. Von selbst startet es nicht, weder nach einem Neustart noch beim Losfahren.</p>
 <p class="note">Funktioniert etwas Originales nicht richtig, hör auf und geh zu <a href="#trouble-de">Wenn etwas schiefgeht</a>.</p>
 </div>
@@ -730,13 +757,13 @@
 <div class="risk"><h3>Schau während der Fahrt nicht auf Gremlin</h3><p>Es zeichnet im Hintergrund auf, egal was auf dem Bildschirm ist. Drück MENU, bevor du losfährst, und bediene das Programm nicht.</p></div>
 <ol class="steps">
 <li>Drück MENU und fahr ganz normal.</li>
-<li>Nach 150 Sekunden Fahrt endet die Aufzeichnung von selbst. Standzeit zählt nicht. Sind bis dahin nicht alle Fehler gelesen, braucht sie bis zu 30 Sekunden Fahrt mehr und endet dann ohne sie.</li>
-<li>Parke, aber lass die Zündung an. Die Datei <code>gremlin-flight-….zip</code> wird automatisch auf dem Stick gespeichert. Zieh ihn ab, sobald „Recording saved“ erscheint.</li>
+<li>Nach 150 Sekunden Fahrt endet die Aufzeichnung von selbst. Standzeit zählt nicht. Werden dann noch Fehler gelesen, kann es bis zu 5 Minuten Fahrt dauern.</li>
+<li>Parke, aber lass die Zündung an. Die Datei <code>gremlin-flight-….zip</code> wird automatisch auf dem Stick gespeichert. Zieh ihn ab, sobald „Aufzeichnung gespeichert“ erscheint.</li>
 <li><b>Bleib geparkt und <a href="#report-de">schick deinen ersten Bericht</a>.</b></li>
 </ol>
-<details><summary>„Complete, but not all faults were read“</summary><div class="in"><p>Die Aufzeichnung ist in Ordnung, schick sie uns. Nur die Standzeit vor der Fahrt war zu kurz. Bei den ersten Aufzeichnungen unserer Tester war es genauso. Das <b>heißt nicht, dass das Auto keine Fehler hat</b>.</p><p>So reichst du sie nach: Parke, lass die Zündung an, wähle <b>Faults → Read all control units</b>, warte bis zum Ende und wähle dann <b>Save the report</b>.</p></div></details>
-<details><summary>Keine Datei auf dem Stick</summary><div class="in"><p>Steck den Stick ein und wähle <b>This car → Record a drive → Save to the USB stick</b>.</p><p>Steht dort „No unit told its chassis number“, konnte das Programm nicht prüfen, ob deine Fahrgestellnummer in der Datei steht, und kopiert sie deshalb nicht automatisch. Speichere sie von Hand und sieh sie durch, bevor du sie schickst.</p></div></details>
-<details><summary>Noch einmal aufzeichnen</summary><div class="in"><p>Wähle <b>This car → Record a drive</b>. Das geht auch, wenn du zuerst „Not now“ gewählt hast. Die Headunit braucht 60 MB freien Speicher und behält sechs Aufzeichnungen.</p><p>Eine Aufzeichnung läuft nie länger als 20 Minuten. Sie endet auch, wenn die Zündung etwa eine Minute aus ist.</p></div></details>
+<details><summary>„Nicht alle Fehler wurden gelesen“</summary><div class="in"><p>Gremlin meldet Fahrt und Fehler getrennt. Die Aufzeichnung ist in Ordnung, schick sie uns. Nur wurden nicht alle Fehlerspeicher gelesen. Das <b>heißt nicht, dass das Auto keine Fehler hat</b>.</p><p>So reichst du sie nach: Parke, lass die Zündung an, wähle <b>Fehler → Alle Steuergeräte lesen</b>, warte bis zum Ende und wähle dann <b>Bericht speichern</b>.</p></div></details>
+<details><summary>Keine Datei auf dem Stick</summary><div class="in"><p>Steck den Stick ein und wähle <b>Dieses Auto → Fahrt aufzeichnen → Kopie auf USB</b>.</p><p>Steht dort „Kein Steuergerät nannte seine Fahrgestellnummer“, konnte das Programm nicht prüfen, ob deine Fahrgestellnummer in der Datei steht, und kopiert sie deshalb nicht automatisch. Speichere sie von Hand und sieh sie durch, bevor du sie schickst.</p></div></details>
+<details><summary>Noch einmal aufzeichnen</summary><div class="in"><p>Wähle <b>Dieses Auto → Fahrt aufzeichnen</b>. Das geht auch, wenn du zuerst „Nicht jetzt“ gewählt hast. Die Headunit braucht 60 MB freien Speicher und behält sechs Aufzeichnungen.</p><p>Eine Aufzeichnung läuft nie länger als 20 Minuten. Sie endet auch, wenn die Zündung etwa eine Minute aus ist.</p></div></details>
 <details><summary>Was steht in der Datei?</summary><div class="in"><p>Jede Anfrage und jede Antwort: Geschwindigkeit, Temperaturen, Kilometerstand und gespeicherte Fehler. Von den Steuergeräten gemeldete Fahrgestellnummern werden entfernt. Ablehnungen und unbekannte Antworten bleiben drin, weil wir sie brauchen. Dein Standort, dein Name und Schlüsseldaten sind nicht enthalten.</p></div></details>
 </div>
 
@@ -744,8 +771,9 @@
 <h2>Freiwillige Prüfungen im Stand</h2>
 <p>Hilfreich, aber nicht nötig. Warte, bis die Aufzeichnung beendet ist.</p>
 <ul>
-<li><b>Kompatibilitätsbericht:</b> <b>This car → Check this car</b>, dann mit eingestecktem Stick <b>Save the report</b>. Er zeigt, worauf dein Auto antwortet. Die Fahrgestellnummer steht nicht darin.</li>
-<li><b>Zündung aus:</b> Nach ein paar Sekunden müssen die Instrumente „no data“ zeigen, nicht null und nicht den letzten Wert.</li>
+<li><b>Kompatibilitätsbericht:</b> <b>Dieses Auto → Dieses Auto prüfen</b>, dann mit eingestecktem Stick <b>Bericht speichern</b>. Er zeigt, worauf dein Auto antwortet. Die Fahrgestellnummer steht nicht darin. Dieser Bericht ist auf Englisch und Russisch.</li>
+<li><b>Verbindungstest, wenn Werte fehlen:</b> <b>Dieses Auto → Verbindung testen</b>, bis zu sechs Minuten, dann <b>Bericht speichern</b>. Es wird nur gelesen.</li>
+<li><b>Zündung aus:</b> Nach ein paar Sekunden müssen die Instrumente „keine Daten“ zeigen, nicht null und nicht den letzten Wert.</li>
 <li><b>Vergleich mit ISTA oder INPA:</b> Notiere die Werte aus Gremlin und die Uhrzeit, schließ Gremlin und lies dieselben Werte dann mit dem anderen Programm. Lass nie beide gleichzeitig laufen. Achte auf die Einheiten: 13,8 V sind 13800 mV, 1000 hPa sind 100 kPa.</li>
 </ul>
 </div>
@@ -753,17 +781,19 @@
 <div class="sec" id="screen-de">
 <h2>Was der Bildschirm dir sagt</h2>
 <dl>
-<dt>no data</dt><dd>Das Auto liefert diesen Wert gerade nicht. Das heißt nicht null.</dd>
-<dt>no answer</dt><dd>Das Steuergerät hat auf die letzte Anfrage nicht geantwortet. Oft kommt der Wert von selbst zurück.</dd>
-<dt>experimental</dt><dd>Wir können den Wert entschlüsseln, haben ihn aber nie im Auto überprüft. Verlass dich nicht darauf.</dd>
-<dt>inferred, unconfirmed</dt><dd>Wir sind nicht sicher, was er bedeutet. Verlass dich nicht auf die Zahl.</dd>
-<dt>scale unclear</dt><dd>Die Zahl ließe sich auf zwei Arten lesen, deshalb zeigen wir sie nicht.</dd>
+<dt>keine Daten</dt><dd>Das Auto liefert diesen Wert gerade nicht. Das heißt nicht null.</dd>
+<dt>keine Antwort</dt><dd>Das Steuergerät hat auf die letzte Anfrage nicht geantwortet. Oft kommt der Wert von selbst zurück.</dd>
+<dt>ALT</dt><dd>Eine graue Zahl ist der letzte Messwert mit seinem Alter. Kommt kein neuer, verschwindet sie.</dd>
+<dt>experimentell</dt><dd>Wir können den Wert entschlüsseln, haben ihn aber nie im Auto überprüft. Verlass dich nicht darauf.</dd>
+<dt>gefolgert</dt><dd>Wir sind nicht sicher, was er bedeutet. Verlass dich nicht auf die Zahl.</dd>
+<dt>Skalierung unklar</dt><dd>Die Zahl ließe sich auf zwei Arten lesen, deshalb zeigen wir sie nicht.</dd>
 </dl>
-<p><b>Fehler.</b> Wähle im geparkten Auto <b>Faults → Read all control units</b>. „No answer“ (das Steuergerät antwortet nicht), „not supported“ und „not read“ heißen nicht „keine Fehler“. Du kannst die Liste speichern, aber nicht löschen. Ja, auch den einen von 2014 nicht.</p>
+<p><b>Fehler.</b> Wähle im geparkten Auto <b>Fehler → Alle Steuergeräte lesen</b>. „Keine Antwort“ und „nicht gelesen“ heißen nicht „keine Fehler“. Du kannst die Liste speichern, aber nicht löschen. Ja, auch den einen von 2014 nicht.</p>
 <p><b>Öl.</b> Der Stand wird in Millimetern am Sensor angezeigt. Das sind keine Liter und kein Min/Max. Ob genug Öl drin ist, sagt dir die Messung von BMW selbst. Kann Gremlin in deinem Auto nur einen Öldruckschalter lesen, zeigt es den Zustand des Schalters, keinen Druck.</p>
-<p><b>Reifen.</b> Zeigt der Reifendruck etwa 6,4 bar, sendet der Sensor nichts. Das ist ein bekannter Fehler dieses Builds, nicht dein echter Druck.</p>
+<p><b>Reifen.</b> „Kein Sensorwert“ heißt, dass der Radsensor nichts sendet. Über den Druck sagt das nichts aus. Miss ihn nach.</p>
+<p><b>Drehzahlmesser.</b> Das Ende der Skala richtet sich nach dem Motor: 6000 bei Dieseln, 5500 beim M57 im E70 oder E71. Dein Kombiinstrument zeigt etwas anderes? Ändere es unter <b>Einstellungen → Drehzahlskala</b>. Einen roten Bereich zeichnet Gremlin nicht, weil die Daten von BMW keinen nennen.</p>
 <p><b>Diesel.</b> Bisher wurde noch kein Motorwert im Auto überprüft. Verweigert das Motorsteuergerät die Antwort, zeigen die anderen ihre Daten trotzdem. Das muss kein Problem an deinem Auto sein.</p>
-<p><b>Benziner.</b> Wirken die Zahlen seltsam, schalte <b>Settings → Read values together</b> aus und vergleiche noch einmal.</p>
+<p><b>Benziner.</b> Wirken die Zahlen seltsam, schalte <b>Einstellungen → Werte gemeinsam lesen</b> aus und vergleiche noch einmal.</p>
 <p class="note">Um mehrere Werte zu lesen, legt das Programm wie die Werkzeuge von BMW eine vorübergehende Liste im Motorsteuergerät an. In den Fehlerspeicher oder die Codierung schreibt es nichts. Verwende es nicht zusammen mit einem anderen Diagnosegerät.</p>
 </div>
 
@@ -772,13 +802,13 @@
 <div class="first"><h3>Dein erster Bericht zählt</h3><p>Schick ihn gleich nach der ersten Aufzeichnung, sobald du geparkt hast: das ZIP vom Stick und ein paar Worte. Etwas hat nicht funktioniert? Schick den Bericht auch ohne Logdatei.</p></div>
 <ol class="steps">
 <li>Gib deine Bewerbungsnummer auf der <a href="./downloads.html?lang=de">Download-Seite</a> ein und wähle <b>Feedback-Formular öffnen</b>. Deine Daten sind dort schon eingetragen.</li>
-<li>Prüf die Version: <code>Gremlin Dashboard 0.5.5</code> oder <code>Gremlin Scanner 1.3</code>, falls du den Scanner benutzt hast.</li>
+<li>Prüf die Version: <code>Gremlin Dashboard 0.5.10</code> oder <code>Gremlin Scanner 1.3</code>, falls du den Scanner benutzt hast.</li>
 <li>Wähle das Ergebnis und kreuze an, was du getestet hast.</li>
 <li>Schreib, was du gemacht hast, was du erwartet hast und was passiert ist. „Das war plötzlich so“ beschreibt einen BMW, keinen Fehlerbericht. Lass Fahrgestellnummer und Kontaktdaten weg.</li>
 <li>Häng ein ZIP mit höchstens 10 MB an: die Aufzeichnung vom Stick, <code>gremlin-flight-….zip</code>. Sie liegt direkt auf dem Stick, nicht in einem Ordner. Bearbeite sie nicht. Keine Aufzeichnung? Schick den Bericht ohne Datei.</li>
 <li>Stimme zu, sende den Bericht und warte auf „Angekommen!“ und deine Berichtsnummer.</li>
 </ol>
-<details><summary>Welche Datei soll ich schicken?</summary><div class="in"><p>Die Aufzeichnung, <code>gremlin-flight-….zip</code>. Hast du keine, schick den Bericht aus „This car“ oder, falls du den Scanner benutzt hast, das ZIP aus <code>gremlin-reports</code>.</p><p>Eine gespeicherte Fehlerliste ist eine Textdatei, pack sie also zuerst in ein ZIP. Bei mehreren Dateien schick die wichtigste und erwähne die anderen im Text.</p></div></details>
+<details><summary>Welche Datei soll ich schicken?</summary><div class="in"><p>Die Aufzeichnung, <code>gremlin-flight-….zip</code>. Hast du keine, schick den Bericht aus „Dieses Auto“ oder, falls du den Scanner benutzt hast, das ZIP aus <code>gremlin-reports</code>.</p><p>Eine gespeicherte Fehlerliste ist eine Textdatei, pack sie also zuerst in ein ZIP. Bei mehreren Dateien schick die wichtigste und erwähne die anderen im Text.</p></div></details>
 <p>Gremlin verschickt nie etwas von selbst. Du wählst die Datei aus und lädst sie hoch. Mach das niemals während der Fahrt.</p>
 </div>
 
@@ -788,17 +818,22 @@
 <details><summary>Zurück zum BMW-Bildschirm</summary><div class="in"><p>Drück MENU. Oder drück BACK bis zur Startseite und dann noch einmal.</p></div></details>
 <details><summary>Der Bildschirm ist eingefroren oder Gremlin verschwindet nicht</summary><div class="in"><ol>
 <li>Warte 20 Sekunden.</li>
-<li>Reagiert das Menü, wähle in Gremlin <b>Settings → Reset display</b>.</li>
+<li>Reagiert das Menü, wähle in Gremlin <b>Einstellungen → Anzeige zurücksetzen</b>.</li>
 <li>Wenn nicht, steck einen Wiederherstellungs-Stick mit <code>stick3-screen-restore</code> ein.</li>
 <li>Oder halte den Lautstärkeregler etwa 25 Sekunden gedrückt. Das CIC startet neu.</li>
 </ol></div></details>
 <details><summary>Die App ist nicht im Menü</summary><div class="in"><ol>
 <li>Starte das CIC einmal neu.</li>
-<li>Prüf, ob der Stick FAT32 hat und der Inhalt von <code>stick</code> nicht in einem weiteren Ordner liegt. Installiere dann noch einmal.</li>
+<li>Prüf, ob der Stick FAT32 hat und die Dateien nicht in einem weiteren Ordner liegen. Installiere dann noch einmal.</li>
 <li>Fehlt auch der CFW-Eintrag, ist vielleicht Remote HMI aus. Schreib uns. Der <a href="#scanner-de">PC-Scanner</a> kann das prüfen.</li>
 </ol></div></details>
 <details><summary>„No app USB detected“</summary><div class="in"><p>CFW findet den Ordner <code>plugins</code> nicht. Entweder liegt er nicht auf der obersten Ebene des Sticks, oder der Stick hat kein FAT32. Kopiere die Dateien neu und vergleiche mit dem Bild unter <a href="#install-de">Installation vom USB-Stick</a>.</p></div></details>
 <details><summary>Die Instrumente sind leer</summary><div class="in"><p>Prüf, ob die Zündung an ist und kein anderes Diagnosegerät angeschlossen ist. Ein paar leere Werte sind normal. Antwortet das Motorsteuergerät überhaupt nicht, schick uns die Aufzeichnung. Vielleicht bitten wir dich, das Auto mit dem <a href="#scanner-de">PC-Scanner</a> zu prüfen.</p></div></details>
+<details><summary>Zurück zu Version 0.5.9</summary><div class="in"><p>Für den Fall, dass die neue Version Ärger macht. Es klappt auch, wenn sich Gremlin nicht mehr öffnet.</p><ol>
+<li>Lade <code>Gremlin-Rollback-….zip</code> von der <a href="./downloads.html?lang=de">Download-Seite</a> und entpacke es direkt auf einen leeren FAT32-Stick, genau wie das Dashboard.</li>
+<li>Parke und schalte die Zündung ein. Steck den Stick ein, sobald das Menü reagiert. Du musst nichts öffnen.</li>
+<li>Warte auf „DONE - RESTARTING CIC“ und den Neustart. <b>Zieh vorher nicht den Stick ab und unterbrich nicht die Stromversorgung.</b></li>
+</ol><p>Einstellungen und Aufzeichnungen bleiben. Etwa 4,4 MB müssen frei sein, sonst wird nichts geändert. Einen Stick mit einer älteren Version einzustecken reicht nicht: CFW ersetzt keine neuere Version durch eine ältere.</p></div></details>
 <details><summary>Das CIC startet immer wieder neu</summary><div class="in"><ol>
 <li>Steck einen Wiederherstellungs-Stick mit <code>stick4-no-autostart</code> ein und lass ihn stecken.</li>
 <li>Bleibt das CIC jetzt an, entferne die App unter <b>Einstellungen → CFW</b>.</li>
@@ -862,16 +897,17 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Tests"><table>
 <thead><tr><th>Teil</th><th>Am PC getestet</th><th>Im Auto getestet</th></tr></thead>
 <tbody>
-<tr><td>Dashboard 0.5.5</td><td>Ja, mit simulierten Autos</td><td><b class="part">Teilweise.</b> Es läuft und zeichnet in den ersten Autos auf. Mit den Werkzeugen von BMW haben wir die Werte noch nicht verglichen</td></tr>
+<tr><td>Dashboard 0.5.10</td><td>Ja, mit simulierten Autos</td><td><b class="part">Teilweise.</b> In einem Auto installiert und gestartet. Mit den Werkzeugen von BMW haben wir die Werte noch nicht verglichen</td></tr>
 <tr><td>Scanner 1.3</td><td>Ja, mit simulierten Autos. Nicht auf einem echten Windows-PC und nicht mit echtem Kabel</td><td><b class="no">Nein</b></td></tr>
 <tr><td>Motorwerte des N55</td><td>Ja</td><td>Nur mit einem früheren Programm</td></tr>
 <tr><td>Andere Benziner, alle Diesel, Getriebe</td><td>Ja</td><td><b class="no">Nein</b></td></tr>
 <tr><td>Kamera und Einparkhilfe übernehmen den Bildschirm</td><td>Nur simuliert</td><td><b class="part">In einem Auto,</b> im Stand. Prüf es in deinem</td></tr>
+<tr><td>Zurück zu 0.5.9</td><td>Ja, mit simuliertem CIC</td><td><b class="no">Nein</b></td></tr>
 <tr><td>Wiederherstellungsdateien</td><td>Ja, mit simuliertem CIC</td><td><b class="no">Nicht alle</b></td></tr>
 </tbody>
 </table></div>
 <ul>
-<li>Bei manchen Headunits kann die Kamera den Bildschirm gar nicht übernehmen. Ob deine dazugehört, steht unter „This car“.</li>
+<li>Bei manchen Headunits kann die Kamera den Bildschirm gar nicht übernehmen. Ob deine dazugehört, steht unter „Dieses Auto“.</li>
 <li>Solange Gremlin auf dem Bildschirm ist, siehst du die Meldungen von BMW nicht.</li>
 <li>Gremlin kann CarPlay oder das BMW-Menü nicht selbst öffnen. Es schließt sich und sagt dir, welche Taste du drücken musst.</li>
 </ul>
@@ -914,15 +950,15 @@
 <div class="sec" id="path-es">
 <h2>Cómo funciona</h2>
 <ol class="steps">
-<li><a href="./downloads.html?lang=es">Descarga tu versión</a> con tu número de solicitud y cópiala en una memoria USB.</li>
+<li><a href="./downloads.html?lang=es">Descarga tu versión</a> con tu número de solicitud y descomprímela en una memoria USB.</li>
 <li>Estaciona e <a href="#install-es">instálala desde la memoria</a>.</li>
 <li>En el <a href="#first-es">primer arranque</a>, acepta la grabación. El tablero averigua solo qué lleva tu auto.</li>
 <li><a href="#drive-es">Conduce como siempre</a> unos minutos. La grabación termina sola.</li>
 <li><b>Estaciona y <a href="#report-es">envía enseguida tu primer informe</a>,</b> aunque algo haya fallado.</li>
 </ol>
-<p>Gremlin muestra indicadores, una página del aceite y los fallos guardados. Porque el testigo del motor no es un diagnóstico.</p>
-<p>No borra fallos, no codifica nada, no restablece adaptaciones ni ejecuta pruebas de componentes.</p>
-<p class="note">Por ahora, el programa del auto solo habla inglés y ruso. Por eso los menús de Gremlin y CFW aparecen aquí en inglés, igual que en la pantalla.</p>
+<p>Gremlin muestra indicadores, una página del aceite y las averías guardadas. Porque el testigo del motor no es un diagnóstico.</p>
+<p>No borra averías, no codifica nada, no restablece adaptaciones ni ejecuta pruebas de componentes.</p>
+<p class="note">El programa habla español. Los menús de CFW siguen en inglés y aparecen aquí tal como los ves en la pantalla. Los títulos de las averías también salen en inglés, porque BMW no los tiene en español en nuestros datos.</p>
 </div>
 
 <div class="sec" id="fit-es">
@@ -937,9 +973,9 @@
 <tr><td>CIC MID, NBT, NBT EVO, EntryNav2 o cualquier otra</td><td><b class="no">No</b></td></tr>
 </tbody>
 </table></div>
-<p><b>¿No sabes cuál tienes?</b> No hace falta averiguarlo antes. Conecta la memoria: el programa revisa el auto y muestra el resultado en “This car”.</p>
-<details><summary>¿Qué es Remote HMI?</summary><div class="in"><p>Es una función de la unidad central que permite a otros programas usar la pantalla. Si está desactivada, los programas añadidos no aparecen en el menú, y nuestra memoria USB no la activa. Si tu menú ya tiene una entrada de CarPlay añadida, es buena señal.</p><p>Si después de usar la memoria no aparece CFW en los ajustes, escríbenos. No damos instrucciones de codificación.</p></div></details>
-<details><summary>¿Qué motores?</summary><div class="in"><p><b>Gasolina:</b> N43, N45, N46, N52, N53, N54, N55, N62, N63, S63 y S65.</p><p><b>Diésel:</b> E90 335d, E70 35d y otros autos cuya unidad de control del motor reconozca el programa.</p><p>El programa pide a las unidades del motor y de la caja de cambios que se identifiquen y se guía por su respuesta. Si no conoce una unidad, no muestra sus valores. Las demás sí muestran los suyos.</p><p>Los autos con cambio de motor se estudian caso por caso.</p></div></details>
+<p><b>¿No sabes cuál tienes?</b> No hace falta averiguarlo antes. Conecta la memoria: el programa revisa el auto y muestra el resultado en “Este vehículo”.</p>
+<details><summary>¿Qué es Remote HMI?</summary><div class="in"><p>Es una función de la unidad central que permite a otros programas usar la pantalla. Si está desactivada, los programas añadidos no aparecen en el menú, y nuestra memoria USB no la activa. Si tu menú ya tiene una entrada de CarPlay añadida, es buena señal.</p><p>Si después de usar la memoria no aparece CFW en los ajustes, escríbenos. Remote HMI lo puede activar un taller o un codificador con el software de BMW. No damos instrucciones de codificación.</p></div></details>
+<details><summary>¿Qué motores?</summary><div class="in"><p><b>Gasolina:</b> N43, N45, N46, N52, N53, N54, N55, N62, N63, S63 y S65.</p><p><b>Diésel:</b> M47, N47, M57 y N57, si el programa conoce la unidad de control del motor. Conoce 16.</p><p>El programa pide a las unidades del motor y de la caja de cambios que se identifiquen y se guía por su respuesta. Si no conoce una unidad, no muestra sus valores. Las demás sí muestran los suyos.</p><p>Los autos con cambio de motor se estudian caso por caso.</p></div></details>
 <details><summary>¿Fabricado antes de marzo de 2007 y con un CIC instalado después?</summary><div class="in"><p>Aún no sabemos si en estos autos el CIC llega a la unidad de control del motor. Empieza con el <a href="#scanner-es">escáner para PC</a>.</p></div></details>
 <p class="note">Aunque tu auto sea compatible, no podemos garantizar que todo funcione en él.</p>
 </div>
@@ -952,6 +988,7 @@
 <li>Un puerto USB que funcione y esté conectado a la unidad central.</li>
 <li><b>Dos memorias USB en FAT32.</b> Una para la instalación y la grabación. La otra para la recuperación: descomprime antes <code>Gremlin-Recovery.zip</code> y copia en ella el contenido de la carpeta <code>stick5-uninstall-cfw</code>. Al abrir esa memoria deberías ver <code>CFW</code>, <code>licenses</code> y <code>copie_scr.sh</code>. <b>No instales sin ella.</b></li>
 <li><b>Etiqueta las dos memorias.</b> No copies nunca los archivos de recuperación y los de instalación en la misma: algunos nombres coinciden.</li>
+<li><b>Espacio libre en la unidad central:</b> unos 5,2 MB para instalar y 60 MB para grabar. No tienes que comprobarlo: la memoria lo mide antes de cambiar nada.</li>
 <li>Un cargador de batería, por si se alarga. Con un BMW no se discute sobre el voltaje de la batería.</li>
 </ul>
 </div>
@@ -962,22 +999,22 @@
 <h3>1. Prepara la memoria en la computadora</h3>
 <ol class="steps">
 <li>Usa una memoria vacía en FAT32. Si tienes que formatearla, guarda antes tus archivos: <b>al formatear se borra todo lo que contiene.</b></li>
-<li>Descomprime <code>Gremlin-Dashboard-….zip</code> en la computadora. <b>Windows:</b> haz clic derecho en el archivo y elige “Extraer todo”. <b>Mac:</b> haz doble clic. Puede que Safari ya lo haya descomprimido.</li>
-<li>Abre las carpetas hasta encontrar una llamada <code>stick</code>. Ábrela.</li>
-<li>Copia en la memoria USB todo lo que hay <b>dentro</b> de <code>stick</code>. No la carpeta en sí, ni el ZIP. No cambies ningún nombre.</li>
-<li>Abre la memoria USB y compara. Deberías ver directamente estos cinco elementos y nada más. Después, expúlsala de forma segura.</li>
+<li>Descomprime <code>Gremlin-Dashboard-….zip</code> directamente en la memoria USB. <b>Windows:</b> haz clic derecho en el archivo, elige “Extraer todo” y selecciona la propia memoria, por ejemplo <code>E:\</code>. Borra el nombre de carpeta que Windows añade al final de la ruta. <b>Mac:</b> haz doble clic en el archivo, abre la carpeta nueva y arrastra a la memoria todo lo que hay <b>dentro</b>. Puede que Safari ya lo haya descomprimido.</li>
+<li>No cambies ningún nombre ni copies el ZIP en sí.</li>
+<li>Abre la memoria USB y compara. Deberías ver directamente estos seis elementos y nada más. Después, expúlsala de forma segura.</li>
 </ol>
 <div class="trees">
 <figure class="tree ok"><figcaption>Correcto</figcaption><pre><code>USB
 ├─ CFW/
+├─ GREMLIN/
 ├─ plugins/
 ├─ licenses/
 ├─ copie_scr.sh
 └─ LEEME.TXT</code></pre></figure>
 <figure class="tree bad"><figcaption>Incorrecto: sobra una carpeta</figcaption><pre><code>USB
-└─ stick/
+└─ Gremlin-…/
    ├─ CFW/
-   ├─ plugins/
+   ├─ GREMLIN/
    └─ …</code></pre></figure>
 <figure class="tree bad"><figcaption>Incorrecto: sin descomprimir</figcaption><pre><code>USB
 └─ Gremlin-….zip</code></pre></figure>
@@ -991,21 +1028,23 @@
 <li>Abre <b>Ajustes → CFW → Install and manage apps → + Gremlin Dashboard Beta</b> y espera a que termine.</li>
 <li>Deja la memoria conectada. Ahí se guardará la grabación.</li>
 </ol>
-<p>¿Ya tienes una Gremlin Dashboard Beta anterior? La memoria la actualiza, conserva tus ajustes y reinicia el CIC una vez.</p>
+<p>¿Ya tienes una Gremlin Dashboard Beta anterior? Entonces no hace falta el paso 4. La memoria la actualiza, conserva tus ajustes y reinicia el CIC una vez. No retires la memoria antes.</p>
+<details><summary>“NOT ENOUGH SPACE”</summary><div class="in"><p>La unidad central está demasiado llena y <b>no se ha cambiado nada</b>. Retira la memoria y abre <code>GREMLIN_SPACE.TXT</code> en una computadora. Ahí se indica cuánto falta y cuánto ocupa cada programa instalado.</p><p>Puedes quitar un programa que ya no necesites: <b>Ajustes → CFW → Install and manage apps</b>, selecciónalo, elige <b>Remove</b>, reinicia el CIC y vuelve a conectar la memoria. Nuestra memoria nunca quita programas de otros. No borres carpetas del CIC a mano.</p><p>¿No sabes qué quitar? Envíanos <code>GREMLIN_SPACE.TXT</code> en un ZIP antes de borrar nada.</p></div></details>
 </div>
 
 <div class="sec" id="first-es">
 <h2>Primer arranque</h2>
 <p>Quédate estacionado al aire libre, con el freno de estacionamiento puesto. No conectes ninguna otra herramienta de diagnóstico.</p>
 <ol class="steps">
-<li>Abre la información del vehículo en el menú de BMW (<b>Vehicle information</b>) y luego <b>Gremlin Dashboard Beta → Open</b>.</li>
-<li>Elige <b>Record the first drive</b> (grabar el primer trayecto). El programa no pide nada al auto hasta que respondas.</li>
-<li>Arranca el motor. El programa identifica el auto y muestra los indicadores.</li>
-<li><b>No te muevas hasta que se hayan leído los fallos guardados.</b> El programa solo los lee con el auto parado. Pulsa BACK hasta llegar a la página de inicio y abre <b>This car → Record a drive</b>. Mientras trabaja, la primera línea dice “control units … of …”. Ha terminado cuando cambia a “driven 0 of 150 s”. En nuestro propio auto tardó unos dos minutos.</li>
+<li>Arranca el motor. Después abre la información del vehículo en el menú de BMW (<b>Vehicle information</b>) y luego <b>Gremlin Dashboard Beta → Open</b>.</li>
+<li>Elige tu idioma con el botón <b>Language</b> y luego <b>Grabar el primer trayecto</b>. El programa no pide nada al auto hasta que respondas.</li>
+<li><b>No te muevas mientras la pantalla muestre “Escaneo inicial”.</b> El programa identifica el auto y lee las averías guardadas. Tarda cuatro minutos como máximo. No pulses nada.</li>
+<li>Después el tablero se abre solo. Comprueba que los indicadores muestran valores.</li>
 <li>Con el pie en el freno, mete la marcha atrás. La cámara o la pantalla de los sensores de estacionamiento debe sustituir a Gremlin de inmediato. <b>Si no lo hace, detén la prueba y no conduzcas con Gremlin en la pantalla.</b></li>
 <li>Pulsa MENU y luego MEDIA. Comprueba que las pantallas originales de BMW funcionan. Si tienes CarPlay, compruébalo también.</li>
 </ol>
-<details><summary>La lectura de fallos no termina</summary><div class="in"><p>No todas las unidades de control responden, y eso por sí solo no es un problema. Si la línea no ha cambiado en cinco minutos, continúa con los pasos siguientes. La grabación sigue siendo útil, solo que sin todos los fallos. Puedes leerlos después: mira “Complete, but not all faults were read” en <a href="#drive-es">El trayecto grabado</a>.</p><p>Si dice “speed not known”, el programa no puede saber si el auto está parado. Entonces no lee los fallos, y la grabación no termina a los 150 segundos de marcha, sino a los 20 minutos como máximo.</p></div></details>
+<figure class="shot"><img src="./scan-es.webp" width="1280" height="480" loading="lazy" alt="Página “Escaneo inicial” de Gremlin: unidad del motor, unidades que respondieron, averías leídas"><figcaption>Escaneo inicial. Imagen de nuestro simulador, no de un auto.</figcaption></figure>
+<details><summary>¿Pulsaste algo o saliste demasiado pronto?</summary><div class="in"><p>No se ha perdido nada: la lectura sigue en segundo plano. Si al final faltan averías, puedes leerlas después: mira “No se leyeron todas las averías” en <a href="#drive-es">El trayecto grabado</a>.</p><p>No todas las unidades de control responden, y eso por sí solo no es un problema. A una que no responde se le pregunta dos veces como máximo.</p></div></details>
 <p class="note">Gremlin solo se abre cuando lo abres tú. No arranca solo, ni después de un reinicio ni al ponerte en marcha.</p>
 <p class="note">Si una función original no va bien, detente y ve a <a href="#trouble-es">Si algo sale mal</a>.</p>
 </div>
@@ -1015,22 +1054,23 @@
 <div class="risk"><h3>No mires Gremlin mientras conduces</h3><p>Graba en segundo plano, sin importar lo que haya en la pantalla. Pulsa MENU antes de salir y no toques el programa.</p></div>
 <ol class="steps">
 <li>Pulsa MENU y conduce como siempre.</li>
-<li>Tras 150 segundos de marcha, la grabación termina sola. El tiempo parado no cuenta. Si para entonces no se han leído todos los fallos, necesita hasta 30 segundos más de marcha y luego termina sin ellos.</li>
-<li>Estaciona, pero deja el encendido conectado. El archivo <code>gremlin-flight-….zip</code> se guarda solo en la memoria. Retírala cuando veas “Recording saved”.</li>
+<li>Tras 150 segundos de marcha, la grabación termina sola. El tiempo parado no cuenta. Si todavía se están leyendo averías, puede tardar hasta 5 minutos de marcha.</li>
+<li>Estaciona, pero deja el encendido conectado. El archivo <code>gremlin-flight-….zip</code> se guarda solo en la memoria. Retírala cuando veas “Grabación guardada”.</li>
 <li><b>Sin moverte de ahí, <a href="#report-es">envía tu primer informe</a>.</b></li>
 </ol>
-<details><summary>“Complete, but not all faults were read”</summary><div class="in"><p>La grabación está bien, envíala. Solo que la parada antes del trayecto fue demasiado corta. En las primeras grabaciones de nuestros probadores pasó lo mismo. <b>No significa que el auto no tenga fallos.</b></p><p>Para añadirlos: estaciona, deja el encendido conectado, elige <b>Faults → Read all control units</b>, espera a que termine y elige <b>Save the report</b>.</p></div></details>
-<details><summary>No hay ningún archivo en la memoria</summary><div class="in"><p>Conecta la memoria y elige <b>This car → Record a drive → Save to the USB stick</b>.</p><p>Si dice “No unit told its chassis number”, el programa no pudo comprobar si tu VIN está en el archivo, y por eso no lo copia automáticamente. Guárdalo a mano y revísalo antes de enviarlo.</p></div></details>
-<details><summary>Grabar otra vez</summary><div class="in"><p>Elige <b>This car → Record a drive</b>, aunque al principio hayas elegido “Not now”. La unidad central necesita 60 MB libres y conserva seis grabaciones.</p><p>Una grabación nunca dura más de 20 minutos. También termina si el encendido lleva cerca de un minuto desconectado.</p></div></details>
-<details><summary>¿Qué contiene el archivo?</summary><div class="in"><p>Todas las peticiones y respuestas: velocidad, temperaturas, kilometraje y fallos guardados. Se eliminan los VIN que comunican las unidades de control. Los rechazos y las respuestas desconocidas se quedan, porque los necesitamos. No contiene tu ubicación, tu nombre ni datos de las llaves.</p></div></details>
+<details><summary>“No se leyeron todas las averías”</summary><div class="in"><p>Gremlin informa del trayecto y de las averías por separado. La grabación está bien, envíala. Solo que no se leyeron todas las memorias de averías. <b>No significa que el auto no tenga averías.</b></p><p>Para añadirlas: estaciona, deja el encendido conectado, elige <b>Averías → Leer todas las unidades</b>, espera a que termine y elige <b>Guardar el informe</b>.</p></div></details>
+<details><summary>No hay ningún archivo en la memoria</summary><div class="in"><p>Conecta la memoria y elige <b>Este vehículo → Grabar un trayecto → Copia en USB</b>.</p><p>Si dice “Ninguna unidad dio su número de bastidor”, el programa no pudo comprobar si tu VIN está en el archivo, y por eso no lo copia automáticamente. Guárdalo a mano y revísalo antes de enviarlo.</p></div></details>
+<details><summary>Grabar otra vez</summary><div class="in"><p>Elige <b>Este vehículo → Grabar un trayecto</b>, aunque al principio hayas elegido “Ahora no”. La unidad central necesita 60 MB libres y conserva seis grabaciones.</p><p>Una grabación nunca dura más de 20 minutos. También termina si el encendido lleva cerca de un minuto desconectado.</p></div></details>
+<details><summary>¿Qué contiene el archivo?</summary><div class="in"><p>Todas las peticiones y respuestas: velocidad, temperaturas, kilometraje y averías guardadas. Se eliminan los VIN que comunican las unidades de control. Los rechazos y las respuestas desconocidas se quedan, porque los necesitamos. No contiene tu ubicación, tu nombre ni datos de las llaves.</p></div></details>
 </div>
 
 <div class="sec" id="check-es">
 <h2>Comprobaciones opcionales, estacionado</h2>
 <p>Ayudan, pero no son obligatorias. Espera a que termine la grabación.</p>
 <ul>
-<li><b>Informe de compatibilidad:</b> <b>This car → Check this car</b> y luego, con la memoria conectada, <b>Save the report</b>. Muestra a qué responde tu auto. No incluye el VIN.</li>
-<li><b>Encendido desconectado:</b> a los pocos segundos los indicadores deben decir “no data”, no cero ni el último valor.</li>
+<li><b>Informe de compatibilidad:</b> <b>Este vehículo → Comprobar este vehículo</b> y luego, con la memoria conectada, <b>Guardar el informe</b>. Muestra a qué responde tu auto. No incluye el VIN. Este informe está en inglés y ruso.</li>
+<li><b>Prueba de conexión, si faltan valores:</b> <b>Este vehículo → Probar la conexión</b>, hasta seis minutos, y luego <b>Guardar el informe</b>. Solo lee.</li>
+<li><b>Encendido desconectado:</b> a los pocos segundos los indicadores deben decir “sin datos”, no cero ni el último valor.</li>
 <li><b>Comparación con ISTA o INPA:</b> anota los valores de Gremlin y la hora, cierra Gremlin y lee los mismos valores con la otra herramienta. No uses nunca las dos a la vez. Fíjate en las unidades: 13,8 V son 13800 mV, 1000 hPa son 100 kPa.</li>
 </ul>
 </div>
@@ -1038,18 +1078,20 @@
 <div class="sec" id="screen-es">
 <h2>Qué significa lo que ves</h2>
 <dl>
-<dt>no data</dt><dd>El auto no entrega este valor en este momento. No significa cero.</dd>
-<dt>no answer</dt><dd>La unidad de control no respondió a la última petición. A menudo el valor vuelve solo.</dd>
+<dt>sin datos</dt><dd>El auto no entrega este valor en este momento. No significa cero.</dd>
+<dt>sin respuesta</dt><dd>La unidad de control no respondió a la última petición. A menudo el valor vuelve solo.</dd>
+<dt>ANTIGUO</dt><dd>Un número gris es la última lectura, con su antigüedad. Si no llega otra, desaparece.</dd>
 <dt>experimental</dt><dd>Sabemos descifrar el valor, pero nunca lo hemos verificado en un auto. No te fíes de él.</dd>
-<dt>inferred, unconfirmed</dt><dd>No estamos seguros de lo que significa. No te fíes del número.</dd>
-<dt>scale unclear</dt><dd>El número podría leerse de dos maneras, así que no lo mostramos.</dd>
+<dt>deducido</dt><dd>No estamos seguros de lo que significa. No te fíes del número.</dd>
+<dt>escala dudosa</dt><dd>El número podría leerse de dos maneras, así que no lo mostramos.</dd>
 </dl>
-<p><b>Fallos.</b> Con el auto estacionado, elige <b>Faults → Read all control units</b>. “No answer” (la unidad no responde), “not supported” y “not read” no significan “sin fallos”. Puedes guardar la lista, pero no borrarla. Sí, ni siquiera ese de 2014.</p>
+<p><b>Averías.</b> Con el auto estacionado, elige <b>Averías → Leer todas las unidades</b>. “Sin respuesta” y “sin leer” no significan “sin averías”. Puedes guardar la lista, pero no borrarla. Sí, ni siquiera ese de 2014.</p>
 <p><b>Aceite.</b> El nivel se muestra en milímetros en el sensor. No son litros ni un mínimo y máximo. Para saber si hay suficiente aceite, usa la medición propia de BMW. Si en tu auto Gremlin solo puede leer un interruptor de presión de aceite, muestra el estado del interruptor, no una presión.</p>
-<p><b>Neumáticos.</b> Si la presión de un neumático marca unos 6,4 bar (93 psi), el sensor no está enviando nada. Es un error conocido de esta versión, no tu presión real.</p>
+<p><b>Neumáticos.</b> “Sin valor del sensor” significa que el sensor de la rueda no envía nada. No dice nada sobre la presión. Mídela con un manómetro.</p>
+<p><b>Cuentarrevoluciones.</b> El final de la escala depende del motor: 6000 en los diésel, 5500 en un M57 de un E70 o E71. ¿Tu cuadro marca otra cosa? Cámbialo en <b>Ajustes → Escala de revoluciones</b>. Gremlin no dibuja zona roja porque los datos de BMW no la indican.</p>
 <p><b>Diésel.</b> Todavía no se ha verificado ningún valor del motor en un auto. Si la unidad de control del motor se niega a responder, las demás muestran sus datos igualmente. No tiene por qué ser un problema de tu auto.</p>
-<p><b>Gasolina.</b> Si los números parecen raros, desactiva <b>Settings → Read values together</b> y vuelve a comparar.</p>
-<p class="note">Para leer varios valores, el programa crea una lista temporal en la unidad de control del motor, igual que las herramientas de BMW. No escribe nada en la memoria de fallos ni en la codificación. No lo uses junto con otra herramienta de diagnóstico.</p>
+<p><b>Gasolina.</b> Si los números parecen raros, desactiva <b>Ajustes → Leer valores juntos</b> y vuelve a comparar.</p>
+<p class="note">Para leer varios valores, el programa crea una lista temporal en la unidad de control del motor, igual que las herramientas de BMW. No escribe nada en la memoria de averías ni en la codificación. No lo uses junto con otra herramienta de diagnóstico.</p>
 </div>
 
 <div class="sec" id="report-es">
@@ -1057,13 +1099,13 @@
 <div class="first"><h3>Tu primer informe es importante</h3><p>Envíalo justo después de la primera grabación, cuando hayas estacionado: el ZIP de la memoria y unas líneas. ¿Algo no funcionó? Envía el informe aunque no tengas ningún archivo.</p></div>
 <ol class="steps">
 <li>Introduce tu número de solicitud en la <a href="./downloads.html?lang=es">página de descargas</a> y elige <b>Abrir el formulario de informes</b>. Tus datos ya estarán rellenados.</li>
-<li>Comprueba la versión: <code>Gremlin Dashboard 0.5.5</code>, o <code>Gremlin Scanner 1.3</code> si usaste el escáner.</li>
+<li>Comprueba la versión: <code>Gremlin Dashboard 0.5.10</code>, o <code>Gremlin Scanner 1.3</code> si usaste el escáner.</li>
 <li>Elige el resultado y marca lo que probaste.</li>
 <li>Cuéntanos qué hiciste, qué esperabas y qué ocurrió. “Lo hizo solo” describe a un BMW, no un fallo. No incluyas el VIN ni datos de contacto.</li>
 <li>Adjunta un solo ZIP de 10 MB como máximo: la grabación de la memoria, <code>gremlin-flight-….zip</code>. Está directamente en la memoria, no en una carpeta. No la edites. ¿No hay grabación? Envía el informe sin archivo.</li>
 <li>Da tu consentimiento, envía el informe y espera a ver “¡Recibido!” y tu número de informe.</li>
 </ol>
-<details><summary>¿Qué archivo envío?</summary><div class="in"><p>La grabación, <code>gremlin-flight-….zip</code>. Si no la tienes, envía el informe de “This car” o, si usaste el escáner, el ZIP de <code>gremlin-reports</code>.</p><p>Una lista de fallos guardada es un archivo de texto, así que primero comprímela en un ZIP. Si tienes varios archivos, envía el más importante y menciona los demás en el texto.</p></div></details>
+<details><summary>¿Qué archivo envío?</summary><div class="in"><p>La grabación, <code>gremlin-flight-….zip</code>. Si no la tienes, envía el informe de “Este vehículo” o, si usaste el escáner, el ZIP de <code>gremlin-reports</code>.</p><p>Una lista de averías guardada es un archivo de texto, así que primero comprímela en un ZIP. Si tienes varios archivos, envía el más importante y menciona los demás en el texto.</p></div></details>
 <p>Gremlin nunca envía nada por su cuenta. Tú eliges el archivo y lo subes. No lo hagas nunca mientras conduces.</p>
 </div>
 
@@ -1073,17 +1115,22 @@
 <details><summary>Volver a la pantalla de BMW</summary><div class="in"><p>Pulsa MENU. O pulsa BACK hasta llegar a la página de inicio y luego una vez más.</p></div></details>
 <details><summary>La pantalla se congeló o Gremlin no se quita</summary><div class="in"><ol>
 <li>Espera 20 segundos.</li>
-<li>Si el menú responde, elige en Gremlin <b>Settings → Reset display</b>.</li>
+<li>Si el menú responde, elige en Gremlin <b>Ajustes → Reiniciar pantalla</b>.</li>
 <li>Si no, conecta una memoria de recuperación con <code>stick3-screen-restore</code>.</li>
 <li>O mantén pulsado el mando del volumen unos 25 segundos. El CIC se reinicia.</li>
 </ol></div></details>
 <details><summary>La aplicación no aparece en el menú</summary><div class="in"><ol>
 <li>Reinicia el CIC una vez.</li>
-<li>Comprueba que la memoria está en FAT32 y que el contenido de <code>stick</code> no está dentro de otra carpeta. Luego instala de nuevo.</li>
+<li>Comprueba que la memoria está en FAT32 y que los archivos no están dentro de otra carpeta. Luego instala de nuevo.</li>
 <li>Si tampoco aparece CFW, puede que Remote HMI esté desactivado. Escríbenos. El <a href="#scanner-es">escáner para PC</a> puede comprobarlo.</li>
 </ol></div></details>
 <details><summary>“No app USB detected”</summary><div class="in"><p>CFW no encuentra la carpeta <code>plugins</code>. O no está en el primer nivel de la memoria, o la memoria no está en FAT32. Copia los archivos otra vez y compara con la imagen de <a href="#install-es">Instalar desde la memoria USB</a>.</p></div></details>
 <details><summary>Los indicadores están vacíos</summary><div class="in"><p>Comprueba que el encendido está conectado y que no hay otra herramienta de diagnóstico conectada. Que falten algunos valores es normal. Si la unidad de control del motor no responde en absoluto, envíanos la grabación. Quizá te pidamos revisar el auto con el <a href="#scanner-es">escáner para PC</a>.</p></div></details>
+<details><summary>Volver a la versión 0.5.9</summary><div class="in"><p>Por si la versión nueva da problemas. Funciona aunque Gremlin ya no se abra.</p><ol>
+<li>Descarga <code>Gremlin-Rollback-….zip</code> de la <a href="./downloads.html?lang=es">página de descargas</a> y descomprímelo directamente en una memoria vacía en FAT32, igual que el tablero.</li>
+<li>Estaciona y conecta el encendido. Conecta la memoria cuando el menú responda. No tienes que abrir nada.</li>
+<li>Espera a ver “DONE - RESTARTING CIC” y el reinicio. <b>No retires la memoria ni cortes la corriente antes.</b></li>
+</ol><p>Tus ajustes y grabaciones se conservan. Hacen falta unos 4,4 MB libres; si no, no se cambia nada. No basta con conectar una memoria con una versión anterior: CFW no sustituye una versión nueva por una más antigua.</p></div></details>
 <details><summary>El CIC se reinicia una y otra vez</summary><div class="in"><ol>
 <li>Conecta una memoria de recuperación con <code>stick4-no-autostart</code> y déjala puesta.</li>
 <li>Si ahora el CIC se mantiene encendido, elimina la aplicación en <b>Ajustes → CFW</b>.</li>
@@ -1147,16 +1194,17 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Pruebas"><table>
 <thead><tr><th>Parte</th><th>Probado en un PC</th><th>Probado en un auto</th></tr></thead>
 <tbody>
-<tr><td>Tablero 0.5.5</td><td>Sí, con autos simulados</td><td><b class="part">En parte.</b> Funciona y graba en los primeros autos. Aún no hemos comparado sus valores con las herramientas de BMW</td></tr>
+<tr><td>Tablero 0.5.10</td><td>Sí, con autos simulados</td><td><b class="part">En parte.</b> Instalado y abierto en un auto. Aún no hemos comparado sus valores con las herramientas de BMW</td></tr>
 <tr><td>Escáner 1.3</td><td>Sí, con autos simulados. No en un PC real con Windows ni con un cable real</td><td><b class="no">No</b></td></tr>
 <tr><td>Valores del motor N55</td><td>Sí</td><td>Solo con un programa anterior</td></tr>
 <tr><td>Otros motores de gasolina, todos los diésel, cajas de cambios</td><td>Sí</td><td><b class="no">No</b></td></tr>
 <tr><td>La cámara y los sensores de estacionamiento toman la pantalla</td><td>Solo simulado</td><td><b class="part">En un auto,</b> estacionado. Compruébalo en el tuyo</td></tr>
+<tr><td>Vuelta a la 0.5.9</td><td>Sí, con un CIC simulado</td><td><b class="no">No</b></td></tr>
 <tr><td>Archivos de recuperación</td><td>Sí, con un CIC simulado</td><td><b class="no">No todos</b></td></tr>
 </tbody>
 </table></div>
 <ul>
-<li>En algunas unidades centrales la cámara no puede tomar la pantalla de ninguna manera. “This car” te dice si la tuya es una de ellas.</li>
+<li>En algunas unidades centrales la cámara no puede tomar la pantalla de ninguna manera. “Este vehículo” te dice si la tuya es una de ellas.</li>
 <li>Mientras Gremlin está en la pantalla, no verás los mensajes de BMW.</li>
 <li>Gremlin no puede abrir CarPlay ni el menú de BMW. Se cierra y te dice qué botón pulsar.</li>
 </ul>

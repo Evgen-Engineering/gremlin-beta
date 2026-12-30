@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const GL = window.GremlinLang, t = GL.t;
-  let pending = null, ready = false, sent = false, currentStatus = null, wrong = {};
+  let pending = null, ready = false, sent = false, locales = ['en', 'ru'], currentStatus = null, wrong = {};
   const requestId = crypto.randomUUID();
   // Every text in the order EN, RU, DE, ES.
   const TEXT = {
@@ -72,6 +72,8 @@
       const response = await fetch(endpoint,{ credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000) });
       const data = await response.json();
       ready = data.ok === true && data.service === 'Gremlin Feedback' && data.ready === true;
+      // The server names the languages it takes. An older one takes English and Russian only.
+      locales = Array.isArray(data.locales) ? data.locales : ['en', 'ru'];
     } catch (_) { ready=false; }
     $('submit').disabled=!ready||sent;
     if(!ready) status(DOWN,'error');
@@ -97,7 +99,7 @@
     status(['Sending your report…','Отправляем отчёт…','Bericht wird gesendet…','Enviando tu informe…']);
     try {
       // The server knows en and ru only and refuses the rest: a report from the German or Spanish page goes as en.
-      const data={action:'feedback',requestId,applicationId:$('id').value.trim().toUpperCase(),token:$('token').value.trim(),version:$('version').value.trim(),result:$('result').value,areas:Array.from(document.querySelectorAll('input[name="area"]:checked'),x=>x.value),notes:$('notes').value.trim(),archive:await archiveData($('archive').files[0]),locale:GL.now==='ru'?'ru':'en',consent:'yes'};
+      const data={action:'feedback',requestId,applicationId:$('id').value.trim().toUpperCase(),token:$('token').value.trim(),version:$('version').value.trim(),result:$('result').value,areas:Array.from(document.querySelectorAll('input[name="area"]:checked'),x=>x.value),notes:$('notes').value.trim(),archive:await archiveData($('archive').files[0]),locale:locales.includes(GL.now)?GL.now:'en',consent:'yes'};
       pending=data;
       const response=await fetch(endpoint,{method:'POST',credentials:'omit',body:JSON.stringify(data),signal:AbortSignal.timeout(120000)});
       const result=await response.json();

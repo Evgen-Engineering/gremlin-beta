@@ -97,3 +97,5 @@ html{scroll-padding-top:20px}
 .guide .tree pre{margin:10px 0 0;overflow-x:auto}
 .guide .tree code{padding:0;background:none;font-size:.86rem;line-height:1.5;overflow-wrap:normal}
 .guide .part{color:#ffd58a}
+
+.shot{margin:22px 0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--line,#2a3444);border-radius:12px}.shot figcaption{margin-top:8px;font-size:.88rem;color:#98a3b5}

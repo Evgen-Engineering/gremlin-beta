@@ -29,6 +29,7 @@
   const KINDS = {
     dashboard: { name: ['Dashboard', 'Приборка', 'Dashboard', 'Tablero'], why: ['For the USB stick you install from.', 'Для флешки, с которой идёт установка.', 'Für den USB-Stick, von dem du installierst.', 'Para la memoria USB desde la que instalas.'] },
     recovery: { name: ['Recovery', 'Восстановление', 'Wiederherstellung', 'Recuperación'], why: ['For a second USB stick. Don’t install without it.', 'Для второй флешки. Без неё не устанавливай.', 'Für einen zweiten USB-Stick. Installiere nicht ohne ihn.', 'Para una segunda memoria USB. No instales sin ella.'] },
+    rollback: { name: ['Previous version', 'Прошлая версия', 'Vorherige Version', 'Versión anterior'], why: ['Only if the new one causes trouble. For an empty USB stick.', 'Только если с новой что-то не так. Для пустой флешки.', 'Nur falls die neue Ärger macht. Für einen leeren USB-Stick.', 'Solo si la nueva da problemas. Para una memoria USB vacía.'] },
     scanner: { name: ['Scanner', 'Сканер', 'Scanner', 'Escáner'], why: ['For a Windows laptop with a K+DCAN cable.', 'Для ноутбука с Windows и кабеля K+DCAN.', 'Für einen Windows-Laptop mit K+DCAN-Kabel.', 'Para un portátil con Windows y un cable K+DCAN.'] },
   };
 
