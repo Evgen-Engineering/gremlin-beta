@@ -84,3 +84,16 @@ html{scroll-padding-top:20px}
   .guide .sec{margin-bottom:42px}
 }
 @media print{.guide .top,.guide .toc{display:none}.guide .cols{display:block}}
+/* What the stick must look like, and what it must not. */
+.guide .trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,218px),1fr));gap:14px;margin:18px 0}
+.guide .tree{margin:0;padding:14px 16px;border:1px solid #2b374a;border-radius:14px;background:#131a26;min-width:0}
+.guide .tree figcaption{font-weight:650;line-height:1.35}
+.guide .tree.ok{border-color:#5d7f47}
+.guide .tree.ok figcaption{color:#b9e58d}
+.guide .tree.bad{border-color:#7a4238}
+.guide .tree.bad figcaption{color:#ffb4a5}
+.guide .tree figcaption:before{content:"✓ " / "";font-weight:700}
+.guide .tree.bad figcaption:before{content:"✗ " / ""}
+.guide .tree pre{margin:10px 0 0;overflow-x:auto}
+.guide .tree code{padding:0;background:none;font-size:.86rem;line-height:1.5;overflow-wrap:normal}
+.guide .part{color:#ffd58a}
