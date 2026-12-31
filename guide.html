@@ -135,11 +135,11 @@
 <ol class="steps">
 <li>Park and turn the ignition on. Connect the charger if it’s going to take a while. Keep the recovery stick within reach.</li>
 <li>Wait until the CIC has booted and the menu responds. Then insert the stick.</li>
-<li>If CFW isn’t installed yet, the CIC installs it and restarts once. <b>Do not remove the stick or cut the power while this is happening.</b></li>
-<li>Open <b>Settings → CFW → Install and manage apps → + Gremlin Dashboard Beta</b> and wait until it finishes.</li>
+<li>The stick installs or updates Gremlin automatically. It updates CFW to 0.12.5 if needed and keeps newer versions. <b>Do not remove the stick or cut the power while this is happening.</b></li>
+<li>After the restart, check the iDrive knob, BACK, MENU and the reversing camera or parking aid before driving.</li>
 <li>Leave the stick in. That’s where the recording will be saved.</li>
 </ol>
-<p>Already have an earlier Gremlin Dashboard Beta? Then you can skip step 4. The stick updates it, keeps your settings, and restarts the CIC once. Don’t remove the stick until that’s done.</p>
+<p>If installation stops or Gremlin is missing from the menu, send the installer logs and the CIC model year. Check <code>GREMLIN_SPACE.TXT</code> if present.</p>
 <details><summary>“NOT ENOUGH SPACE”</summary><div class="in"><p>The head unit is too full, and <b>nothing has been changed</b>. Remove the stick and open <code>GREMLIN_SPACE.TXT</code> on a computer. It says how much is missing and how much each installed program takes up.</p><p>You can remove a program you no longer need: <b>Settings → CFW → Install and manage apps</b>, pick it, choose <b>Remove</b>, restart the CIC, and insert the stick again. Our stick never removes other people’s programs. Do not delete any folders on the CIC by hand.</p><p>Not sure what to remove? Send us <code>GREMLIN_SPACE.TXT</code> in a ZIP before you delete anything.</p></div></details>
 </div>
 
@@ -210,7 +210,7 @@
 <div class="first"><h3>Your first report matters</h3><p>Send it right after the first recording, once you’ve parked: the ZIP from the stick and a quick note. Something didn’t work? Submit a report even if you don’t have a log file.</p></div>
 <ol class="steps">
 <li>Enter your application ID on the <a href="./downloads.html">Downloads page</a> and choose <b>Open the feedback form</b>. Your details are already filled in.</li>
-<li>Check the version: <code>Gremlin Dashboard 0.5.10</code>, or <code>Gremlin Scanner 1.3</code> if you used the scanner.</li>
+<li>Check the version: <code>Gremlin Dashboard 0.5.15</code>, or <code>Gremlin Scanner 1.3</code> if you used the scanner.</li>
 <li>Choose the result and select what you tested.</li>
 <li>Tell us what you did, what you expected, and what you got. “It just did that” is how BMWs work, not a bug report. Leave out your VIN and contact info.</li>
 <li>Attach one ZIP, up to 10 MB: the recording from the stick, <code>gremlin-flight-….zip</code>. It’s on the stick itself, not in a folder. Do not edit it. No recording? Send the report without a file.</li>
@@ -237,11 +237,11 @@
 </ol></div></details>
 <details><summary>“No app USB detected”</summary><div class="in"><p>CFW can’t find the <code>plugins</code> folder. Either it isn’t at the top level of the stick, or the stick isn’t FAT32. Copy the files again and compare with the picture in <a href="#install">Install from the USB stick</a>.</p></div></details>
 <details><summary>The gauges are empty</summary><div class="in"><p>Check that the ignition is on and no other diagnostic tool is connected. A few empty values are normal. If the engine control module doesn’t respond at all, send us the recording. We may ask you to check the car with the <a href="#scanner">PC scanner</a>.</p></div></details>
-<details><summary>Back to version 0.5.9</summary><div class="in"><p>Use this if the new version causes trouble. It also works when Gremlin no longer opens.</p><ol>
+<details><summary>Back to version 0.5.11</summary><div class="in"><p>Use this if the new version causes trouble. It also works when Gremlin no longer opens.</p><ol>
 <li>Download <code>Gremlin-Rollback-….zip</code> from the <a href="./downloads.html">Downloads page</a> and unzip it straight onto an empty FAT32 stick, just like the dashboard.</li>
 <li>Park and turn the ignition on. Insert the stick once the menu responds. You don’t have to open anything.</li>
 <li>Wait for “DONE - RESTARTING CIC” and the restart. <b>Do not remove the stick or cut the power before that.</b></li>
-</ol><p>Your settings and recordings stay. About 4.4 MB must be free, otherwise nothing is changed. Inserting a stick with an older version isn’t enough: CFW doesn’t replace a newer version with an older one.</p></div></details>
+</ol><p>Settings and recordings stay. The rollback restores CFW 0.9.5 only if the update replaced that version. Use the rollback ZIP on a separate stick.</p></div></details>
 <details><summary>The CIC keeps restarting</summary><div class="in"><ol>
 <li>Insert a recovery stick with <code>stick4-no-autostart</code> and leave it in.</li>
 <li>If the CIC now stays on, remove the app in <b>Settings → CFW</b>.</li>
@@ -305,12 +305,12 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Tests"><table>
 <thead><tr><th>Part</th><th>Tested on a PC</th><th>Tested in a car</th></tr></thead>
 <tbody>
-<tr><td>Dashboard 0.5.10</td><td>Yes, with simulated cars</td><td><b class="part">Partly.</b> Installed and started in one car. We haven’t compared its values with BMW’s own tools yet</td></tr>
+<tr><td>Dashboard 0.5.15</td><td>Yes, with simulated cars</td><td><b class="part">Partly.</b> Installed and started in one car. We haven’t compared its values with BMW’s own tools yet</td></tr>
 <tr><td>Scanner 1.3</td><td>Yes, with simulated cars. Not on a real Windows PC or with a real cable</td><td><b class="no">No</b></td></tr>
 <tr><td>N55 engine values</td><td>Yes</td><td>Only with an earlier program</td></tr>
 <tr><td>Other gasoline engines, all diesels, transmissions</td><td>Yes</td><td><b class="no">No</b></td></tr>
 <tr><td>Camera and parking display take over the screen</td><td>Simulated only</td><td><b class="part">In one car,</b> parked. Check it in yours</td></tr>
-<tr><td>Way back to 0.5.9</td><td>Yes, with a simulated CIC</td><td><b class="no">No</b></td></tr>
+<tr><td>Way back to 0.5.11</td><td>Yes, with a simulated CIC</td><td><b class="no">No</b></td></tr>
 <tr><td>Recovery files</td><td>Yes, with a simulated CIC</td><td><b class="no">Not all of them</b></td></tr>
 </tbody>
 </table></div>
@@ -431,11 +431,11 @@
 <ol class="steps">
 <li>Припаркуйся и включи зажигание. Если дело затянется, подключи зарядку. Держи флешку восстановления под рукой.</li>
 <li>Дождись, пока CIC загрузится и меню начнёт отвечать. Потом вставь флешку.</li>
-<li>Если CFW ещё нет, CIC установит его и один раз перезапустится. <b>В это время не вынимай флешку и не отключай питание.</b></li>
-<li>Открой <b>Настройки → CFW → Install and manage apps → + Gremlin Dashboard Beta</b> и дождись окончания.</li>
+<li>Флешка сама установит или обновит Gremlin. При необходимости установщик обновит CFW до 0.12.5. Более новая версия останется на месте. <b>В это время не вынимай флешку и не отключай питание.</b></li>
+<li>После перезапуска проверь контроллер iDrive, кнопки BACK и MENU, камеру заднего вида или парктроник до начала поездки.</li>
 <li>Флешку не вынимай: на неё сохранится запись.</li>
 </ol>
-<p>Уже стоит более ранняя Gremlin Dashboard Beta? Тогда шаг 4 не нужен. Флешка обновит её, сохранит настройки и один раз перезапустит CIC. До этого флешку не вынимай.</p>
+<p>Если установка остановилась или Gremlin нет в меню, пришли логи установки и укажи год выпуска CIC. Если на флешке есть <code>GREMLIN_SPACE.TXT</code>, проверь его.</p>
 <details><summary>«NOT ENOUGH SPACE»</summary><div class="in"><p>В магнитоле мало места, и <b>ничего не изменилось</b>. Вынь флешку и открой на компьютере <code>GREMLIN_SPACE.TXT</code>. Там написано, сколько не хватает и сколько занимает каждая установленная программа.</p><p>Ненужную программу можно удалить: <b>Настройки → CFW → Install and manage apps</b>, выбери её, нажми <b>Remove</b>, перезапусти CIC и снова вставь флешку. Чужие программы наша флешка никогда не удаляет. Не удаляй папки в CIC вручную.</p><p>Не знаешь, что убрать? Пришли нам <code>GREMLIN_SPACE.TXT</code> в ZIP, прежде чем что-то удалять.</p></div></details>
 </div>
 
@@ -506,7 +506,7 @@
 <div class="first"><h3>Первый отчёт — это важно</h3><p>Отправь его сразу после первой записи, когда припаркуешься: ZIP с флешки и пару слов. Что-то не заработало? Отправь отчёт, даже если файла нет.</p></div>
 <ol class="steps">
 <li>Введи номер заявки на <a href="./downloads.html?lang=ru">странице загрузки</a> и нажми <b>Открыть форму отчёта</b>. Твои данные в ней уже заполнены.</li>
-<li>Проверь версию: <code>Gremlin Dashboard 0.5.10</code> или <code>Gremlin Scanner 1.3</code>, если это был сканер.</li>
+<li>Проверь версию: <code>Gremlin Dashboard 0.5.15</code> или <code>Gremlin Scanner 1.3</code>, если это был сканер.</li>
 <li>Выбери результат и отметь, что удалось проверить.</li>
 <li>Напиши по порядку: какие были действия, что ожидалось и что вышло. «Оно само» — это про BMW, а не про отчёт. VIN и контакты не указывай.</li>
 <li>Приложи один ZIP до 10 МБ: запись с флешки, <code>gremlin-flight-….zip</code>. Она лежит прямо на флешке, не в папке. Не редактируй её. Нет записи? Отправь отчёт без файла.</li>
@@ -533,11 +533,11 @@
 </ol></div></details>
 <details><summary>«No app USB detected»</summary><div class="in"><p>CFW не находит папку <code>plugins</code>. Либо она лежит не в корне флешки, либо флешка не в формате FAT32. Скопируй файлы заново и сравни с картинкой в разделе <a href="#install-ru">Установка с флешки</a>.</p></div></details>
 <details><summary>Приборы пустые</summary><div class="in"><p>Проверь, что зажигание включено и другая диагностика не подключена. Несколько пустых значений — это нормально. Если блок двигателя не отвечает совсем, пришли запись. Возможно, мы попросим проверить машину <a href="#scanner-ru">сканером на ПК</a>.</p></div></details>
-<details><summary>Вернуться на версию 0.5.9</summary><div class="in"><p>Это на случай, если с новой версией что-то не так. Работает, даже если Gremlin больше не открывается.</p><ol>
+<details><summary>Вернуться на версию 0.5.11</summary><div class="in"><p>Это на случай, если с новой версией что-то не так. Работает, даже если Gremlin больше не открывается.</p><ol>
 <li>Скачай <code>Gremlin-Rollback-….zip</code> на <a href="./downloads.html?lang=ru">странице загрузки</a> и распакуй прямо на пустую флешку FAT32, так же, как приборку.</li>
 <li>Припаркуйся и включи зажигание. Вставь флешку, когда меню начнёт отвечать. На экране ничего открывать не нужно.</li>
 <li>Дождись надписи «DONE - RESTARTING CIC» и перезапуска. <b>До этого не вынимай флешку и не отключай питание.</b></li>
-</ol><p>Настройки и записи останутся. Нужно около 4,4 МБ свободного места, иначе ничего не изменится. Просто вставить флешку со старой версией мало: CFW не заменяет новую версию старой.</p></div></details>
+</ol><p>Настройки и записи сохранятся. Откат вернёт CFW 0.9.5, только если обновление заменило именно эту версию. Распакуй архив отката на отдельную флешку.</p></div></details>
 <details><summary>CIC постоянно перезапускается</summary><div class="in"><ol>
 <li>Вставь флешку восстановления с <code>stick4-no-autostart</code> и не вынимай её.</li>
 <li>Если CIC больше не перезапускается, удали программу в <b>Настройки → CFW</b>.</li>
@@ -601,12 +601,12 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Проверки"><table>
 <thead><tr><th>Часть</th><th>Проверено на ПК</th><th>Проверено на машине</th></tr></thead>
 <tbody>
-<tr><td>Приборка 0.5.10</td><td>Да, с имитацией машин</td><td><b class="part">Частично.</b> Установлена и запущена в одной машине. С программами BMW её значения ещё не сверяли</td></tr>
+<tr><td>Приборка 0.5.15</td><td>Да, с имитацией машин</td><td><b class="part">Частично.</b> Установлена и запущена в одной машине. С программами BMW её значения ещё не сверяли</td></tr>
 <tr><td>Сканер 1.3</td><td>Да, с имитацией машин. На настоящей Windows и с настоящим кабелем — нет</td><td><b class="no">Нет</b></td></tr>
 <tr><td>Параметры двигателя N55</td><td>Да</td><td>Только с более ранней программой</td></tr>
 <tr><td>Остальные бензиновые, все дизели, коробки</td><td>Да</td><td><b class="no">Нет</b></td></tr>
 <tr><td>Камера и парктроник занимают экран</td><td>Только имитация</td><td><b class="part">На одной машине,</b> на стоянке. Проверь на своей</td></tr>
-<tr><td>Возврат на 0.5.9</td><td>Да, на имитации CIC</td><td><b class="no">Нет</b></td></tr>
+<tr><td>Возврат на 0.5.11</td><td>Да, на имитации CIC</td><td><b class="no">Нет</b></td></tr>
 <tr><td>Файлы восстановления</td><td>Да, с имитацией CIC</td><td><b class="no">Не все</b></td></tr>
 </tbody>
 </table></div>
@@ -727,11 +727,11 @@
 <ol class="steps">
 <li>Parke und schalte die Zündung ein. Schließ das Ladegerät an, falls es länger dauert. Leg den Wiederherstellungs-Stick griffbereit.</li>
 <li>Warte, bis das CIC hochgefahren ist und das Menü reagiert. Steck erst dann den Stick ein.</li>
-<li>Ist CFW noch nicht installiert, installiert das CIC es und startet einmal neu. <b>Zieh währenddessen nicht den Stick ab und unterbrich nicht die Stromversorgung.</b></li>
-<li>Öffne <b>Einstellungen → CFW → Install and manage apps → + Gremlin Dashboard Beta</b> und warte, bis es fertig ist.</li>
+<li>Der Stick installiert oder aktualisiert Gremlin automatisch. Bei Bedarf wird CFW auf 0.12.5 aktualisiert. Neuere Versionen bleiben erhalten. <b>Zieh währenddessen nicht den Stick ab und unterbrich nicht die Stromversorgung.</b></li>
+<li>Prüfe nach dem Neustart vor der Fahrt den iDrive-Controller, BACK, MENU und die Rückfahrkamera oder Einparkhilfe.</li>
 <li>Lass den Stick stecken. Darauf wird die Aufzeichnung gespeichert.</li>
 </ol>
-<p>Du hast schon eine frühere Gremlin Dashboard Beta? Dann entfällt Schritt 4. Der Stick aktualisiert sie, behält deine Einstellungen und startet das CIC einmal neu. Zieh den Stick vorher nicht ab.</p>
+<p>Wenn die Installation abbricht oder Gremlin im Menü fehlt, schick uns die Installationsprotokolle und das Baujahr des CIC. Prüfe <code>GREMLIN_SPACE.TXT</code>, falls vorhanden.</p>
 <details><summary>„NOT ENOUGH SPACE“</summary><div class="in"><p>Die Headunit ist zu voll, und <b>es wurde nichts geändert</b>. Zieh den Stick ab und öffne <code>GREMLIN_SPACE.TXT</code> am Computer. Dort steht, wie viel fehlt und wie viel jedes installierte Programm belegt.</p><p>Ein Programm, das du nicht mehr brauchst, kannst du entfernen: <b>Einstellungen → CFW → Install and manage apps</b>, wähle es aus, dann <b>Remove</b>, starte das CIC neu und steck den Stick wieder ein. Fremde Programme entfernt unser Stick nie. Lösch keine Ordner des CIC von Hand.</p><p>Nicht sicher, was weg kann? Schick uns <code>GREMLIN_SPACE.TXT</code> in einem ZIP, bevor du etwas löschst.</p></div></details>
 </div>
 
@@ -802,7 +802,7 @@
 <div class="first"><h3>Dein erster Bericht zählt</h3><p>Schick ihn gleich nach der ersten Aufzeichnung, sobald du geparkt hast: das ZIP vom Stick und ein paar Worte. Etwas hat nicht funktioniert? Schick den Bericht auch ohne Logdatei.</p></div>
 <ol class="steps">
 <li>Gib deine Bewerbungsnummer auf der <a href="./downloads.html?lang=de">Download-Seite</a> ein und wähle <b>Feedback-Formular öffnen</b>. Deine Daten sind dort schon eingetragen.</li>
-<li>Prüf die Version: <code>Gremlin Dashboard 0.5.10</code> oder <code>Gremlin Scanner 1.3</code>, falls du den Scanner benutzt hast.</li>
+<li>Prüf die Version: <code>Gremlin Dashboard 0.5.15</code> oder <code>Gremlin Scanner 1.3</code>, falls du den Scanner benutzt hast.</li>
 <li>Wähle das Ergebnis und kreuze an, was du getestet hast.</li>
 <li>Schreib, was du gemacht hast, was du erwartet hast und was passiert ist. „Das war plötzlich so“ beschreibt einen BMW, keinen Fehlerbericht. Lass Fahrgestellnummer und Kontaktdaten weg.</li>
 <li>Häng ein ZIP mit höchstens 10 MB an: die Aufzeichnung vom Stick, <code>gremlin-flight-….zip</code>. Sie liegt direkt auf dem Stick, nicht in einem Ordner. Bearbeite sie nicht. Keine Aufzeichnung? Schick den Bericht ohne Datei.</li>
@@ -829,11 +829,11 @@
 </ol></div></details>
 <details><summary>„No app USB detected“</summary><div class="in"><p>CFW findet den Ordner <code>plugins</code> nicht. Entweder liegt er nicht auf der obersten Ebene des Sticks, oder der Stick hat kein FAT32. Kopiere die Dateien neu und vergleiche mit dem Bild unter <a href="#install-de">Installation vom USB-Stick</a>.</p></div></details>
 <details><summary>Die Instrumente sind leer</summary><div class="in"><p>Prüf, ob die Zündung an ist und kein anderes Diagnosegerät angeschlossen ist. Ein paar leere Werte sind normal. Antwortet das Motorsteuergerät überhaupt nicht, schick uns die Aufzeichnung. Vielleicht bitten wir dich, das Auto mit dem <a href="#scanner-de">PC-Scanner</a> zu prüfen.</p></div></details>
-<details><summary>Zurück zu Version 0.5.9</summary><div class="in"><p>Für den Fall, dass die neue Version Ärger macht. Es klappt auch, wenn sich Gremlin nicht mehr öffnet.</p><ol>
+<details><summary>Zurück zu Version 0.5.11</summary><div class="in"><p>Für den Fall, dass die neue Version Ärger macht. Es klappt auch, wenn sich Gremlin nicht mehr öffnet.</p><ol>
 <li>Lade <code>Gremlin-Rollback-….zip</code> von der <a href="./downloads.html?lang=de">Download-Seite</a> und entpacke es direkt auf einen leeren FAT32-Stick, genau wie das Dashboard.</li>
 <li>Parke und schalte die Zündung ein. Steck den Stick ein, sobald das Menü reagiert. Du musst nichts öffnen.</li>
 <li>Warte auf „DONE - RESTARTING CIC“ und den Neustart. <b>Zieh vorher nicht den Stick ab und unterbrich nicht die Stromversorgung.</b></li>
-</ol><p>Einstellungen und Aufzeichnungen bleiben. Etwa 4,4 MB müssen frei sein, sonst wird nichts geändert. Einen Stick mit einer älteren Version einzustecken reicht nicht: CFW ersetzt keine neuere Version durch eine ältere.</p></div></details>
+</ol><p>Einstellungen und Aufzeichnungen bleiben erhalten. CFW 0.9.5 wird nur wiederhergestellt, wenn das Update genau diese Version ersetzt hat. Verwende für die Rückkehr einen separaten Stick.</p></div></details>
 <details><summary>Das CIC startet immer wieder neu</summary><div class="in"><ol>
 <li>Steck einen Wiederherstellungs-Stick mit <code>stick4-no-autostart</code> ein und lass ihn stecken.</li>
 <li>Bleibt das CIC jetzt an, entferne die App unter <b>Einstellungen → CFW</b>.</li>
@@ -897,12 +897,12 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Tests"><table>
 <thead><tr><th>Teil</th><th>Am PC getestet</th><th>Im Auto getestet</th></tr></thead>
 <tbody>
-<tr><td>Dashboard 0.5.10</td><td>Ja, mit simulierten Autos</td><td><b class="part">Teilweise.</b> In einem Auto installiert und gestartet. Mit den Werkzeugen von BMW haben wir die Werte noch nicht verglichen</td></tr>
+<tr><td>Dashboard 0.5.15</td><td>Ja, mit simulierten Autos</td><td><b class="part">Teilweise.</b> In einem Auto installiert und gestartet. Mit den Werkzeugen von BMW haben wir die Werte noch nicht verglichen</td></tr>
 <tr><td>Scanner 1.3</td><td>Ja, mit simulierten Autos. Nicht auf einem echten Windows-PC und nicht mit echtem Kabel</td><td><b class="no">Nein</b></td></tr>
 <tr><td>Motorwerte des N55</td><td>Ja</td><td>Nur mit einem früheren Programm</td></tr>
 <tr><td>Andere Benziner, alle Diesel, Getriebe</td><td>Ja</td><td><b class="no">Nein</b></td></tr>
 <tr><td>Kamera und Einparkhilfe übernehmen den Bildschirm</td><td>Nur simuliert</td><td><b class="part">In einem Auto,</b> im Stand. Prüf es in deinem</td></tr>
-<tr><td>Zurück zu 0.5.9</td><td>Ja, mit simuliertem CIC</td><td><b class="no">Nein</b></td></tr>
+<tr><td>Zurück zu 0.5.11</td><td>Ja, mit simuliertem CIC</td><td><b class="no">Nein</b></td></tr>
 <tr><td>Wiederherstellungsdateien</td><td>Ja, mit simuliertem CIC</td><td><b class="no">Nicht alle</b></td></tr>
 </tbody>
 </table></div>
@@ -1024,11 +1024,11 @@
 <ol class="steps">
 <li>Estaciona y conecta el encendido. Conecta el cargador si se va a alargar. Ten a mano la memoria de recuperación.</li>
 <li>Espera a que el CIC haya arrancado y el menú responda. Entonces conecta la memoria.</li>
-<li>Si CFW aún no está instalado, el CIC lo instala y se reinicia una vez. <b>No retires la memoria ni cortes la corriente mientras tanto.</b></li>
-<li>Abre <b>Ajustes → CFW → Install and manage apps → + Gremlin Dashboard Beta</b> y espera a que termine.</li>
+<li>La memoria instala o actualiza Gremlin automáticamente. Si hace falta, actualiza CFW a 0.12.5 y conserva las versiones más recientes. <b>No retires la memoria ni cortes la corriente mientras tanto.</b></li>
+<li>Después del reinicio y antes de conducir, comprueba el mando iDrive, los botones BACK y MENU y la cámara de reversa o los sensores de estacionamiento.</li>
 <li>Deja la memoria conectada. Ahí se guardará la grabación.</li>
 </ol>
-<p>¿Ya tienes una Gremlin Dashboard Beta anterior? Entonces no hace falta el paso 4. La memoria la actualiza, conserva tus ajustes y reinicia el CIC una vez. No retires la memoria antes.</p>
+<p>Si la instalación se detiene o Gremlin no aparece en el menú, envíanos los registros de instalación y el año del CIC. Revisa <code>GREMLIN_SPACE.TXT</code> si está disponible.</p>
 <details><summary>“NOT ENOUGH SPACE”</summary><div class="in"><p>La unidad central está demasiado llena y <b>no se ha cambiado nada</b>. Retira la memoria y abre <code>GREMLIN_SPACE.TXT</code> en una computadora. Ahí se indica cuánto falta y cuánto ocupa cada programa instalado.</p><p>Puedes quitar un programa que ya no necesites: <b>Ajustes → CFW → Install and manage apps</b>, selecciónalo, elige <b>Remove</b>, reinicia el CIC y vuelve a conectar la memoria. Nuestra memoria nunca quita programas de otros. No borres carpetas del CIC a mano.</p><p>¿No sabes qué quitar? Envíanos <code>GREMLIN_SPACE.TXT</code> en un ZIP antes de borrar nada.</p></div></details>
 </div>
 
@@ -1099,7 +1099,7 @@
 <div class="first"><h3>Tu primer informe es importante</h3><p>Envíalo justo después de la primera grabación, cuando hayas estacionado: el ZIP de la memoria y unas líneas. ¿Algo no funcionó? Envía el informe aunque no tengas ningún archivo.</p></div>
 <ol class="steps">
 <li>Introduce tu número de solicitud en la <a href="./downloads.html?lang=es">página de descargas</a> y elige <b>Abrir el formulario de informes</b>. Tus datos ya estarán rellenados.</li>
-<li>Comprueba la versión: <code>Gremlin Dashboard 0.5.10</code>, o <code>Gremlin Scanner 1.3</code> si usaste el escáner.</li>
+<li>Comprueba la versión: <code>Gremlin Dashboard 0.5.15</code>, o <code>Gremlin Scanner 1.3</code> si usaste el escáner.</li>
 <li>Elige el resultado y marca lo que probaste.</li>
 <li>Cuéntanos qué hiciste, qué esperabas y qué ocurrió. “Lo hizo solo” describe a un BMW, no un fallo. No incluyas el VIN ni datos de contacto.</li>
 <li>Adjunta un solo ZIP de 10 MB como máximo: la grabación de la memoria, <code>gremlin-flight-….zip</code>. Está directamente en la memoria, no en una carpeta. No la edites. ¿No hay grabación? Envía el informe sin archivo.</li>
@@ -1126,11 +1126,11 @@
 </ol></div></details>
 <details><summary>“No app USB detected”</summary><div class="in"><p>CFW no encuentra la carpeta <code>plugins</code>. O no está en el primer nivel de la memoria, o la memoria no está en FAT32. Copia los archivos otra vez y compara con la imagen de <a href="#install-es">Instalar desde la memoria USB</a>.</p></div></details>
 <details><summary>Los indicadores están vacíos</summary><div class="in"><p>Comprueba que el encendido está conectado y que no hay otra herramienta de diagnóstico conectada. Que falten algunos valores es normal. Si la unidad de control del motor no responde en absoluto, envíanos la grabación. Quizá te pidamos revisar el auto con el <a href="#scanner-es">escáner para PC</a>.</p></div></details>
-<details><summary>Volver a la versión 0.5.9</summary><div class="in"><p>Por si la versión nueva da problemas. Funciona aunque Gremlin ya no se abra.</p><ol>
+<details><summary>Volver a la versión 0.5.11</summary><div class="in"><p>Por si la versión nueva da problemas. Funciona aunque Gremlin ya no se abra.</p><ol>
 <li>Descarga <code>Gremlin-Rollback-….zip</code> de la <a href="./downloads.html?lang=es">página de descargas</a> y descomprímelo directamente en una memoria vacía en FAT32, igual que el tablero.</li>
 <li>Estaciona y conecta el encendido. Conecta la memoria cuando el menú responda. No tienes que abrir nada.</li>
 <li>Espera a ver “DONE - RESTARTING CIC” y el reinicio. <b>No retires la memoria ni cortes la corriente antes.</b></li>
-</ol><p>Tus ajustes y grabaciones se conservan. Hacen falta unos 4,4 MB libres; si no, no se cambia nada. No basta con conectar una memoria con una versión anterior: CFW no sustituye una versión nueva por una más antigua.</p></div></details>
+</ol><p>Se conservan los ajustes y las grabaciones. Solo se restaura CFW 0.9.5 si la actualización sustituyó esa versión. Usa otra memoria para volver a la versión anterior.</p></div></details>
 <details><summary>El CIC se reinicia una y otra vez</summary><div class="in"><ol>
 <li>Conecta una memoria de recuperación con <code>stick4-no-autostart</code> y déjala puesta.</li>
 <li>Si ahora el CIC se mantiene encendido, elimina la aplicación en <b>Ajustes → CFW</b>.</li>
@@ -1194,12 +1194,12 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Pruebas"><table>
 <thead><tr><th>Parte</th><th>Probado en un PC</th><th>Probado en un auto</th></tr></thead>
 <tbody>
-<tr><td>Tablero 0.5.10</td><td>Sí, con autos simulados</td><td><b class="part">En parte.</b> Instalado y abierto en un auto. Aún no hemos comparado sus valores con las herramientas de BMW</td></tr>
+<tr><td>Tablero 0.5.15</td><td>Sí, con autos simulados</td><td><b class="part">En parte.</b> Instalado y abierto en un auto. Aún no hemos comparado sus valores con las herramientas de BMW</td></tr>
 <tr><td>Escáner 1.3</td><td>Sí, con autos simulados. No en un PC real con Windows ni con un cable real</td><td><b class="no">No</b></td></tr>
 <tr><td>Valores del motor N55</td><td>Sí</td><td>Solo con un programa anterior</td></tr>
 <tr><td>Otros motores de gasolina, todos los diésel, cajas de cambios</td><td>Sí</td><td><b class="no">No</b></td></tr>
 <tr><td>La cámara y los sensores de estacionamiento toman la pantalla</td><td>Solo simulado</td><td><b class="part">En un auto,</b> estacionado. Compruébalo en el tuyo</td></tr>
-<tr><td>Vuelta a la 0.5.9</td><td>Sí, con un CIC simulado</td><td><b class="no">No</b></td></tr>
+<tr><td>Vuelta a la 0.5.11</td><td>Sí, con un CIC simulado</td><td><b class="no">No</b></td></tr>
 <tr><td>Archivos de recuperación</td><td>Sí, con un CIC simulado</td><td><b class="no">No todos</b></td></tr>
 </tbody>
 </table></div>
